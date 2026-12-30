@@ -250,7 +250,7 @@ function animate(t){requestAnimationFrame(animate);const dt=S.last?Math.min((t-S
 new ResizeObserver(resize).observe($('scene'));window.addEventListener('resize',resize);setCamera();resize();update();requestAnimationFrame(animate);
 if(location.hash==='#rotate'){S.yaw=1.1;S.distance=7.2;setCamera()}
 }
-</script><dialog id="zzdialog" aria-labelledby="zzname"><small>VIP 专属功能</small><strong id="zzname"></strong><p>原买断用户可登录恢复完整版。会员套餐暂未开售，你可以继续使用免费功能。</p><a href="/library/#vip">查看会员权益 →</a><button type="button" id="zzclose">继续免费演示</button><a href="/library/#pay">已有账号？查看已购入口</a></dialog><script>
+</script><dialog id="zzdialog" aria-labelledby="zzname"><small>VIP 专属功能</small><strong id="zzname"></strong><p>原买断用户可登录恢复完整版。请登录会员账号，或选择会员套餐。</p><a href="/library/#vip">查看会员权益 →</a><button type="button" id="zzclose">继续免费演示</button><a href="/library/#pay">已有账号？查看已购入口</a></dialog><script>
 (()=>{const d=document.getElementById('zzdialog');document.getElementById('zzclose').onclick=()=>d.close()
 d.onclick=e=>{if(e.target===d&&e.clientX<d.getBoundingClientRect().left)d.close()}
 document.querySelectorAll('.zzlock').forEach(b=>{
