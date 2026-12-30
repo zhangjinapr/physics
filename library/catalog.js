@@ -1,0 +1,59 @@
+const parts={
+vip:`<article class=viphead><small>张专注物理实验室　 /　教师会员</small><h1>VIP 会员计划</h1><p>目前开放免费演示，保留原单课买断权益。课件内带锁选项为高级功能。以下为拟定方案，尚未开售，不会扣款。</p><a class=soft href="basic.html">先体验免费课件 →</a></article><div class="cards plan">${[['月卡','9.9','每月 3 份'],['季卡','24.9','每月 5 份'],['创始年卡','49.9','每月 10 份']].map(([n,v,d],i)=>'<article class="'+(i===2?'featured':'')+'"><h3>'+n+'</h3><span class=price>¥'+v+'</span><p>离线授权 · '+d+'</p></article>').join('')}</div><article style="margin-bottom:16px"><h2>课件内的 VIP 功能</h2><p>条形磁铁 · 空间磁感线、竖直纸面、纸面交点、自动旋转、磁感线层数</p><p>电动机 · 正电荷、旋转、阻力、转子和定子、断电与换向器连续转动</p><p>交流发电机 · 自动旋转、速度、感应电流、中性面</p><p>分区磁场中的粒子 · 圆心与半径、完整轨迹、循环播放</p><p>充电器整流电路 · 切换 5 V、9 V 和 20 V 输出</p><a class="link" href="#product">返回课件库 →</a></article><article><h2>直流发电机 · 功能对照</h2><table><tr><th>课件功能</th><th>免费</th><th>VIP 计划</th></tr>${[['播放、暂停、全屏','支持','支持'],['旋转、缩放、复位','支持','支持'],['逐帧与变速','—','支持'],['多视角与电流曲线','—','支持'],['专注演示与换向器特写','—','支持'],['离线下载','—','按套餐']].map(r=>'<tr><td>'+r.join('</td><td>')+'</td></tr>').join('')}</table><p style="margin-top:20px">按北京时间每个自然月重新计算额度，同一版本重复下载不扣额度。共 6 份课件，当前仅直流发电机支持离线授权。会员到期后保留已授权的离线版本。原单课买断用户继续享有该课件完整版，无需重复购买。</p><a class=link href="#pay">恢复已购课件 →</a></article>`,
+pay:`<article class="access"><small>教师个人版</small><h1>我的课件</h1><p>6 份课件的基础功能都可以直接在官网使用，无需登录。</p><a href="#product" class="btn">返回课件库</a><hr><h2>已购课件与会员登录</h2><p>已买断直流发电机的老师，请使用原登录码打开完整版或下载离线文件。账号服务由张专注物理的独立站点提供。</p><p>在微信中请复制下方地址，到手机系统浏览器或电脑浏览器打开。请勿转发个人登录码。</p><input id="portal" readonly aria-label="账号服务地址" value="https://zzz-physics-lab.pages.dev/#pay"><div class="row" style="flex-wrap:wrap"><button class="btn" id="copyPortal">复制登录地址</button><a class="link" href="https://zzz-physics-lab.pages.dev/#pay" id="goPortal">打开账号服务 ↗</a></div><p role="status" id="copyResult"></p></article>`,
+help:`<article><h1>使用帮助</h1><details open><summary>如何免费演示？</summary><p>打开<a class=link href="basic.html">直流发电机</a>，点击开始转动，拖动模型切换视角。请使用支持 WebGL 的浏览器。</p></details><details open><summary>教室没有网络怎么办？</summary><p>已购老师请提前在「我的课件」下载 HTML 文件，复制到 U 盘，用 Chrome 或 Edge 打开。课前请先试运行。</p></details><details open><summary>换电脑后如何恢复？</summary><p>在「我的课件」打开账号服务，输入原 48 位登录码，切勿重新注册。登录码是个人凭证，请勿转发或保存在教室电脑。现阶段不支持自动找回。</p></details><a href="#pay" class=link>前往我的课件 →</a></article>`
+}
+const paths=['M3 10 12 3l9 7v11h-7v-7h-4v7H3Z','M2 5l6 6 4-8 4 8 6-6-3 14H5Z','M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z','M3 5h18v14H3ZM10 9l5 3-5 3Z','M9 9a3 3 0 1 1 4 3q-1 1-1 2m0 3h.01M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0','M17 17l5 5M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0','M4 21a8 7 0 0 1 16 0M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0','M5 19 19 5M6 5h13v13','M6 4v16l13-8Z']
+const icon=n=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="'+(n===8?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[n]+'"/></svg>'
+const pages=['home','vip','product','pay','help']
+document.querySelector('aside').innerHTML='<a href="#product" class="brand"><svg viewBox="0 0 40 40"><g stroke="#24e1c1" stroke-width="2.5" fill="none"><ellipse cx="20" cy="20" rx="18" ry="7" transform="rotate(42 20 20)"/><ellipse cx="20" cy="20" rx="18" ry="7" transform="rotate(-42 20 20)"/></g><circle cx="20" cy="20" r="4" fill="#ffdc91"/></svg>张专注物理</a><nav>'+['首页','VIP 会员','课件库','我的课件','使用帮助'].map((x,i)=>i===0?'<a href="https://www.zhangzhuanzhu.com/">'+icon(0)+'官网首页</a>':(i===4?'<hr>':'')+'<a href="#'+pages[i]+'">'+icon(i)+x+'</a>').join('')+'</nav><a class="out" href="https://www.zhangzhuanzhu.com/">'+icon(7)+'返回官网</a>'
+document.querySelector('.top').innerHTML='<form class="search">'+icon(5)+'<input id="query" type="search" aria-label="搜索课件" placeholder="搜索课件或知识点"></form><div class="row"><a class="gold" href="#vip">'+icon(1)+'会员权益</a><a class="account" href="#pay" aria-label="我的课件">'+icon(6)+'<span>我的课件</span></a></div>'
+const books=[
+ ['直流发电机',1,'初中','电磁感应','线圈转过半周，外电路电流为何不反向？','basic'],
+ ['电动机',2,'初中','磁场对电流的作用','接通电路，观察线圈受力和转动方向。','motor'],
+ ['条形磁铁',0,'初中','磁场与磁感线','旋转模型，观察磁感线如何穿过纸面。','magnet'],
+ ['交流发电机',4,'高中','交变电流','对照线圈位置，观察交变电流如何产生。','ac'],
+ ['分区磁场中的粒子',5,'高中','带电粒子运动','改变质量比，追踪粒子穿越不同磁场的轨迹。','particle'],
+ ['充电器整流电路',3,'高中','桥式整流','切换电源方向，观察二极管如何改变电流路径。','charger']]
+const features=[['基础演示','转动、暂停、复位或全屏，观察电刷与半环的接触变化。',''],['旋转缩放','在支持 WebGL 的浏览器中拖动模型，滚轮或双指缩放。','rotate'],['逐帧步进','每次前进 15°，在中性面前后比较电流方向。','step'],['转速调节','把转速从 0.2 倍调到 2 倍，放慢换向过程。','speed'],['反向转动','改变线圈转向，比较外电路中的电流方向。','reverse'],['关键角度','一键定位到 0°、90°、180° 或 270°，观察电流大小。','angle'],['多视角','切换俯视、沿轴和立体视角，观察线圈与磁场。','front'],['电流图像','对照转角与脉动直流曲线，观察峰值和过零时刻。','chartPanel'],['换向器特写','沿轴近看两个半环如何交替接触固定电刷。','commView'],['离线下载','提前下载 HTML 文件，复制到 U 盘，断网也能在支持 WebGL 的电脑上演示。','download']]
+let idx=0,choice=0,mode=0,tab=0,grade=0,owned=false,savedOnly=false
+const main=document.querySelector('main'),query=document.querySelector('#query')
+const chips=(arr,n,k)=>'<div class="filters">'+arr.map((a,i)=>'<button data-'+k+'="'+i+'" aria-pressed="'+(n===i)+'" class="'+(n===i?'selected':'')+'">'+a+'</button>').join('')+'</div>'
+const badge=vip=>'<i class="badge '+(vip?'':'free')+'">'+(vip?'VIP':'免费')+'</i>'
+function shelf(){
+ const q=query.value.toLowerCase().trim()
+ document.querySelector('#library').innerHTML='<div class="titleline"><h2>课件库</h2>'+chips(['全部 6','初中物理','高中物理'],grade,'grade')+'</div><div class="shelf">'+(books.map(([title,p,g,topic,d],i)=>{
+ if(grade&&g!==['','初中','高中'][grade]||q&&!(title+g+topic+d+(i?'':features.flat().join(''))).toLowerCase().includes(q))return ''
+ return '<a class="thumb" href="'+books[i][5]+'.html"><span class="photo"><img src="/thumbs/lab'+p+'.webp" alt=""><i class="badge">免费 + VIP</i></span><strong>'+title+'</strong><small>'+g+' · '+topic+'</small></a>'
+ }).join('')||'<p class="empty">没有匹配的课件，请换个关键词或切换年级。</p>')+'</div>'
+}
+function render(){
+ let k=location.hash.slice(1)
+ const requested=books.find(b=>k==='product/'+b[5])
+ if(requested){location.replace(requested[5]+'.html');return}
+ if(!pages.includes(k))k='product'
+ if(k==='home')k='product'
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+k))
+ scrollTo(0,0)
+ if(k==='product'){main.innerHTML='<div id="library"></div>';shelf()}
+ else{main.innerHTML=parts[k];if(k==='pay')portal()}
+}
+main.addEventListener('click',e=>{
+ const b=e.target.closest('[data-grade]')
+ if(b){grade=+b.dataset.grade;shelf()}
+})
+query.oninput=()=>{if(document.querySelector('#library')){grade=0;shelf()}}
+query.form.onsubmit=e=>{e.preventDefault();grade=0;if(!document.querySelector('#library'))location.hash='product';else shelf();requestAnimationFrame(()=>document.getElementById('library')?.scrollIntoView())}
+
+
+function portal(){
+ const field=document.getElementById('portal'),result=document.getElementById('copyResult')
+ if(/MicroMessenger/i.test(navigator.userAgent))document.getElementById('goPortal').remove()
+ field.onclick=()=>field.select()
+ document.getElementById('copyPortal').onclick=async()=>{
+  let ok=false
+  try{await navigator.clipboard.writeText(field.value);ok=true}catch{field.focus();field.select();field.setSelectionRange(0,field.value.length);try{ok=document.execCommand('copy')}catch{}}
+  result.textContent=ok?'已复制，请在浏览器地址栏粘贴打开。':'请长按上方地址，选择复制。'
+ }
+}
+onhashchange=render;render()
