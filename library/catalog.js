@@ -1,6 +1,8 @@
 const packages={month:['月卡','9.90','1 个月',3],quarter:['季卡','24.90','3 个月',5],year:['创始年卡','49.90','1 年',10]}
-const plans=Object.entries(packages).map(([key,[title,amount,term,count]])=>'<a class="option" href="https://zzz-physics-lab.pages.dev/#vip/'+key+'"><strong>'+title+' · '+term+'</strong><span class="price">¥'+amount+'</span><span>每月最多授权 '+count+' 份离线课件</span><b>选择'+title+' →</b></a>').join('')
-const vipStart=`<style>.plan .option{display:grid;gap:8px;padding:20px;border-radius:16px;border:1px solid #524737;background:linear-gradient(130deg,#32291e,#1e2025);font-size:14px;color:#d2d1ce}.option strong{font-size:19px;color:white}.option b{color:#ffdb92}.plan .option:hover,.plan .option:focus-visible{border-color:#ffdb92}.plan .option:active{background:#413720}#checkout{max-width:640px;margin:auto;overflow-wrap:anywhere}#checkout img{max-width:100%;height:auto}#checkout .btn{margin:12px 0}#checkout code{word-break:break-all}</style><article class=viphead><small>张专注物理实验室　 /　教师会员</small><h1>选择会员时长</h1><p>解锁全部课件的高级演示功能。一次付费，到期不自动续费。</p><p>全部 6 份课件支持离线下载，已授权版本到期后可继续用。</p><a class=soft href="https://zzz-physics-lab.pages.dev/#vip/return">已是会员？登录使用 →</a></article><div class="cards plan">${plans}</div>`
+const wechat=/MicroMessenger/i.test(navigator.userAgent)
+const cashier='https://zzz-physics-lab.pages.dev/#vip/'
+const plans=Object.entries(packages).map(([key,[title,amount,term,count]])=>'<a class="option" href="'+(wechat?'?checkout=':cashier)+key+'"><strong>'+title+' · '+term+'</strong><span class="price">¥'+amount+'</span><span>每月最多授权 '+count+' 份离线课件</span><b>选择'+title+' →</b></a>').join('')
+const vipStart=`<style>.plan .option{display:grid;gap:8px;padding:20px;border-radius:16px;border:1px solid #524737;background:linear-gradient(130deg,#32291e,#1e2025);font-size:14px;color:#d2d1ce}.option strong{font-size:19px;color:white}.option b{color:#ffdb92}.plan .option:hover,.plan .option:focus-visible{border-color:#ffdb92}.plan .option:active{background:#413720}#checkout{max-width:640px;margin:auto;overflow-wrap:anywhere}#checkout img{max-width:100%;height:auto}#checkout .btn{margin:12px 0}#checkout code{word-break:break-all}</style><article class=viphead><small>张专注物理实验室　 /　教师会员</small><h1>选择会员时长</h1><p>解锁全部课件的高级演示功能。一次付费，到期不自动续费。</p><p>全部 6 份课件支持离线下载，已授权版本到期后可继续用。</p><a class=soft href="${wechat?'?checkout=return':cashier+'return'}">已是会员？登录使用 →</a></article><div class="cards plan">${plans}</div>`
 const parts={
 vip:`${vipStart}<article style="margin-bottom:16px"><h2>课件内的 VIP 功能</h2><p>条形磁铁 · 空间磁感线、竖直纸面、纸面交点、自动旋转、磁感线层数</p><p>电动机 · 正电荷、旋转、阻力、转子和定子、断电与换向器连续转动</p><p>交流发电机 · 自动旋转、速度、感应电流、中性面</p><p>分区磁场中的粒子 · 圆心与半径、完整轨迹、循环播放</p><p>充电器整流电路 · 切换 5 V、9 V 和 20 V 输出</p><a class="link" href="#product">返回课件库 →</a></article><article><h2>直流发电机 · 功能对照</h2><table><tr><th>课件功能</th><th>免费</th><th>VIP 计划</th></tr>${[['播放、暂停、全屏','支持','支持'],['旋转、缩放、复位','支持','支持'],['逐帧与变速','—','支持'],['多视角与电流曲线','—','支持'],['专注演示与换向器特写','—','支持'],['离线下载','—','按套餐']].map(r=>'<tr><td>'+r.join('</td><td>')+'</td></tr>').join('')}</table><p style="margin-top:20px">按北京时间每个自然月重新计算额度，同一版本重复下载不扣额度。当前有 6 份课件可选，额度为每月授权上限。会员到期后保留已授权的离线版本。原单课买断用户继续享有该课件完整版，无需重复购买。</p><a class=link href="#pay">恢复已购课件 →</a></article>`,
 pay:`<article class="access"><small>教师个人版</small><h1>我的课件</h1><p>6 份课件的基础功能都可以直接在官网使用，无需登录。</p><a href="#product" class="btn">返回课件库</a><hr><h2>已购课件与会员登录</h2><p>使用邮箱验证码登录后，可下载已买断或会员授权的课件。账号服务由张专注物理的独立站点提供。</p><p>在微信中请复制下方地址，到手机系统浏览器或电脑浏览器打开。请勿转发邮箱验证码。</p><input id="portal" readonly aria-label="账号服务地址" value="https://zzz-physics-lab.pages.dev/#pay"><div class="row" style="flex-wrap:wrap"><button class="btn" id="copyPortal">复制登录地址</button><a class="link" href="https://zzz-physics-lab.pages.dev/#pay" id="goPortal">打开账号服务 ↗</a></div><p role="status" id="copyResult"></p></article>`,
@@ -32,6 +34,16 @@ function shelf(){
 }
 function render(){
  let k=location.hash.slice(1)
+ const choice=new URLSearchParams(location.search).get('checkout')
+ if(!k&&(choice==='return'||Object.hasOwn(packages,choice))){
+  const plan=packages[choice],url=cashier+choice
+  if(!wechat){location.replace(url);return}
+  main.innerHTML=vipStart.split('<article')[0]+'<article id="checkout"><a class="link" href="#vip">← 会员套餐</a><h1>'+(plan?plan[0]+' · ¥'+plan[1]:'会员登录')+'</h1><p>请点微信右上角「···」，选择「在浏览器打开」。</p><p>使用原邮箱登录'+(plan?'，核对套餐后点「打开支付宝付款」。已付款请先核验会员权益。':'，即可查看会员权益。')+'</p><hr><p>没有这个选项？复制下方地址，粘贴到手机浏览器打开。</p><input style="width:100%;box-sizing:border-box" id="portal" aria-label="会员地址" readonly><button class="btn wide" id="copyPortal">复制'+(plan?plan[0]+'付款':'登录')+'地址</button><p role="status" id="copyResult"></p></article>'
+  document.getElementById('portal').value=url
+  portal()
+  return
+ }
+ if(choice)history.replaceState(null,'',location.pathname+location.hash)
  const requested=books.find(b=>k==='product/'+b[5])
  if(requested){location.replace(requested[5]+'.html');return}
  if(!pages.includes(k))k='product'
@@ -51,7 +63,7 @@ query.form.onsubmit=e=>{e.preventDefault();grade=0;if(!document.querySelector('#
 
 function portal(){
  const field=document.getElementById('portal'),result=document.getElementById('copyResult')
- if(/MicroMessenger/i.test(navigator.userAgent))document.getElementById('goPortal').remove()
+ if(/MicroMessenger/i.test(navigator.userAgent))document.getElementById('goPortal')?.remove()
  field.onclick=()=>field.select()
  document.getElementById('copyPortal').onclick=async()=>{
   let ok=false
