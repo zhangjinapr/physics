@@ -3846,15 +3846,70 @@ three/build/three.module.js:
    *)
 */
 </script>
-<a id="zzzback" href="/library/#product" style="position:fixed;bottom:8px;left:8px;background:#101721d9;color:#78edd5;border-radius:20px;font:13px/1.5 sans-serif;padding:6px 12px;z-index:9999;text-decoration:none">← 课件库</a><dialog id="zzdialog" aria-labelledby="zzname"><small>VIP 专属功能</small><strong id="zzname"></strong><p>需要有效会员才能使用。请登录会员账号，或选择会员套餐。</p><a href="/library/#vip">查看会员权益 →</a><button type="button" id="zzclose">继续免费演示</button><a href="/library/#pay">已有账号？查看已购入口</a></dialog><script>
-(()=>{const d=document.getElementById('zzdialog');document.getElementById('zzclose').onclick=()=>d.close()
-d.onclick=e=>{if(e.target===d&&e.clientX<d.getBoundingClientRect().left)d.close()}
-document.querySelectorAll('.zzlock').forEach(b=>{
-const name=b.innerText.replace(/VIP/g,'').trim()
-b.setAttribute('aria-label',name+'，VIP 解锁');b.setAttribute('aria-haspopup','dialog')
-const open=e=>{e.stopImmediatePropagation();e.preventDefault();document.getElementById('zzname').textContent=name;if(!d.open)d.showModal()}
-b.addEventListener('click',open,true)
-b.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key))open(e)},true)
+<a id="zzzback" href="/library/#product" style="position:fixed;bottom:8px;left:8px;background:#101721d9;color:#78edd5;border-radius:20px;font:13px/1.5 sans-serif;padding:6px 12px;z-index:9999;text-decoration:none">← 课件库</a><style>
+#zzdialog{position:fixed;inset:0;margin:auto;height:fit-content;width:min(480px,94vw);max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contain;padding:0;isolation:isolate;line-height:1.5;letter-spacing:normal;white-space:normal;background:linear-gradient(135deg,#243144,#111b28 65%);border:1px solid #ffffff26;border-radius:20px;color:white;box-shadow:0 24px 70px #0008;color-scheme:dark}
+#zzdialog *{box-sizing:border-box;letter-spacing:normal;text-transform:none}
+#zzdialog .zhead{position:sticky;top:0;z-index:2;background:#222f40;display:flex;align-items:center;gap:8px;color:#ffda96;font:700 15px/1.4 system-ui,sans-serif;padding:4px 8px 4px 20px}
+#zzdialog .zhead svg{display:block;width:20px;height:20px;flex:none}
+#zzdialog #zzclose{font:400 26px/44px Arial;width:44px;height:44px;background:transparent;color:white;border:none;padding:0;margin:0 0 0 auto;position:static;box-shadow:none;min-width:0}
+#zzdialog #zzclose:hover{background:#ffffff10}
+#zzdialog .zbody{padding:0 clamp(12px,4vw,22px) 10px}
+#zzdialog #zzname{margin:0;padding:10px 0 4px;font-size:clamp(19px,4vw,23px);line-height:1.35;white-space:normal;overflow-wrap:anywhere}
+#zzdialog p{margin:0;color:#c1ccda;font:400 14px/1.55 system-ui,sans-serif}
+#zzdialog .zbenefit{margin:15px 0 10px;padding-top:13px;border-top:1px solid #ffffff1a;display:grid;gap:4px}
+#zzdialog .zbenefit b{font-size:15px;color:#f3f6fb}
+#zzdialog .zcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(5px,1.5vw,10px)}
+#zzdialog .zcards a{width:auto;margin:0;display:grid;justify-items:center;gap:4px;padding:12px 0;background:#ffffff06;color:#fff;border:1px solid #ffffff30;border-radius:13px;font:600 15px/1.5 system-ui,sans-serif;box-shadow:none;min-width:0;white-space:nowrap}
+#zzdialog .zcards a:last-child{background:linear-gradient(140deg,#463828,#292624);border-color:#d4af6f}
+#zzdialog .zcards a:hover,#zzdialog .zcards a:focus-visible{border-color:#ffda94;background:#59432b}
+#zzdialog .zcards span{font:700 clamp(18px,5.1vw,23px)/1.25 Arial;color:#ffdb99;margin:3px 0}
+#zzdialog .zcards small{font:400 clamp(12px,3.5vw,13px)/1.5 system-ui,sans-serif;color:#d6dfeb}
+#zzdialog .zcards em{padding:4px 0;background:#ffffff10;color:#ffdd9f;width:80%;border-radius:18px;font:600 13px/1.5 system-ui,sans-serif;margin-top:5px}
+#zzdialog .zcards a:last-child em{color:#37250e;background:#ffda95}
+#zzdialog .zfoot{font-size:12px;margin:10px 0;color:#b2c0ce}
+#zzdialog .zlinks{border-top:1px solid #ffffff18;display:flex;align-items:center;justify-content:space-between;gap:5px;padding-top:5px}
+#zzdialog .zlinks a,#zzdialog .zlinks button{width:auto;min-height:44px;margin:0;background:none;border:none;padding:0;font:600 14px/1.45 system-ui,sans-serif;box-shadow:none;color:#79e7d7}
+#zzdialog .zlinks a{display:flex;align-items:center}
+#zzdialog .zlinks button{color:#d7dfeb}
+#zzdialog :focus-visible{outline:2px solid #69e3d6;outline-offset:1px}
+@media(max-height:460px){#zzdialog{width:min(720px,95vw);max-height:96dvh}#zzdialog .zbody{padding:0 14px 5px}#zzdialog .zhead{padding:0 8px 0 14px}#zzdialog .zbenefit{margin:6px 0;padding:4px 0 0;gap:0}#zzdialog .zcards a{gap:1px;padding:6px 0}#zzdialog .zcards span{margin:0}#zzdialog .zfoot{margin:5px 0}#zzdialog .zlinks{padding-top:0}}
+@media(max-height:460px) and (min-width:590px){#zzdialog .zbody{display:grid;grid-template-columns:36% 1fr;column-gap:15px;align-items:center}#zzdialog .zfoot,#zzdialog .zlinks{grid-column:1/-1}#zzdialog #zzname{font-size:18px}#zzdialog p{font-size:13px}}
+</style>
+<dialog id="zzdialog" aria-labelledby="zzname" aria-describedby="zzexplain">
+<div class="zhead"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="m2 6 5.5 4L12 3l4.5 7L22 6l-2.5 12h-15zM6 21h12"/></svg>VIP 会员权益<button type="button" id="zzclose" aria-label="关闭" autofocus>×</button></div>
+<div class="zbody">
+<div><strong id="zzname"></strong><p id="zzexplain"></p><div class="zbenefit"><b>解锁全部课件的高级功能</b><p>支持离线下载，到期不自动续费。</p></div></div>
+<div class="zcards"><a href="/library/?checkout=month&amp;lesson=magnet" aria-label="选择月卡，1 个月，9.90 元，每月可授权 3 份离线课件"><b>月卡</b><small>1 个月</small><span>¥9.90</span><small>每月 3 份</small><em>选择 →</em></a><a href="/library/?checkout=quarter&amp;lesson=magnet" aria-label="选择季卡，3 个月，24.90 元，每月可授权 5 份离线课件"><b>季卡</b><small>3 个月</small><span>¥24.90</span><small>每月 5 份</small><em>选择 →</em></a><a href="/library/?checkout=year&amp;lesson=magnet" aria-label="选择创始年卡，1 年，49.90 元，每月可授权 10 份离线课件"><b>创始年卡</b><small>1 年</small><span>¥49.90</span><small>每月 10 份</small><em>选择 →</em></a></div>
+<p class="zfoot">目前有 6 份课件，每月 1 日重置额度。已授权版本到期后仍可使用。</p>
+<div class="zlinks"><button type="button" id="zzstay">继续免费演示</button><a href="/library/?checkout=account&amp;lesson=magnet">已有会员？登录</a></div>
+</div></dialog>
+<script>
+(()=>{
+const d=document.getElementById('zzdialog'),tips={"显示3D空间磁感线": "从不同角度观察磁感线在磁体周围的空间分布。", "竖直纸面": "插入竖直纸面，观察磁感线如何穿过纸面。", "显示纸面交点 · / ×": "用点和叉区分磁感线穿出、穿入纸面的方向。", "自动旋转": "让视角自动旋转，观察磁体四周的磁感线。", "磁感线层数": "调节磁感线层数，观察磁场的空间分布。"}
+const close=()=>d.close()
+document.getElementById('zzclose').onclick=close
+document.getElementById('zzstay').onclick=close
+d.onclick=e=>{const r=d.getBoundingClientRect();if(e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))close()}
+d.addEventListener('keydown',e=>e.stopPropagation())
+let trigger
+d.addEventListener('close',()=>{if(trigger?.isConnected)trigger.focus({preventScroll:true})})
+document.querySelectorAll('.zzlock,[data-zintro]').forEach(b=>{
+ const copy=b.cloneNode(true)
+ copy.querySelectorAll('.zzpill,input,#density-value').forEach(n=>n.remove())
+ const name=b.hasAttribute('data-zintro')?'逐帧与多视角':copy.textContent.trim().replace(/\s+/g,' ')
+ b.setAttribute('aria-label',name+'，VIP 解锁')
+ b.setAttribute('aria-haspopup','dialog')
+ const open=e=>{
+  e.preventDefault();e.stopImmediatePropagation()
+  if(d.open)return
+  trigger=b
+  document.getElementById('zzname').textContent=name
+  document.getElementById('zzexplain').textContent=tips[name]||'开通会员后，可在演示中使用这项工具。'
+  d.showModal();d.scrollTop=0
+ }
+ b.addEventListener('click',open,true)
+ b.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key))open(e)},true)
 })
-})()</script></body>
+})()</script>
+</body>
 </html>
