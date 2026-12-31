@@ -251,6 +251,29 @@ new ResizeObserver(resize).observe($('scene'));window.addEventListener('resize',
 if(location.hash==='#rotate'){S.yaw=1.1;S.distance=7.2;setCamera()}
 }
 </script><style>
+  .zzlock input:disabled{pointer-events:none}
+  @media(max-width:960px),(pointer:coarse){
+    #zzzback{position:static!important;display:inline-flex;align-items:center;min-height:38px;white-space:nowrap;flex:none}
+  }
+  </style><style>
+   @media(max-height:500px) and (min-width:541px) and (max-width:960px){
+    header{height:48px;padding:4px 12px}header p,.desktop-gesture{display:none}.mobile-gesture{display:inline}
+    .stage #scene{flex:none;height:max(200px,calc(100svh - 112px));min-height:0}
+    .controls{padding:7px 12px}.projections{top:16px;bottom:29px;gap:4px}.projection h3{padding:2px 6px;font-size:11px}
+    .legend{bottom:6px}.caption,.ring-note{display:none}
+   }
+   </style><script>(() => {
+    const btn=document.querySelector('#fullscreen,#full')
+    if(!btn)return
+    if(!document.fullscreenEnabled){btn.style.display='none';return}
+    document.addEventListener('fullscreenchange',()=>{btn.textContent=document.fullscreenElement?'退出':'全屏'})
+    btn.onclick=async()=>{
+     try {
+      if(document.fullscreenElement)await document.exitFullscreen()
+      else await (btn.id==='full'?document.getElementById('scene'):document.documentElement).requestFullscreen()
+     } catch { btn.textContent='暂不可用';setTimeout(()=>btn.textContent=document.fullscreenElement?'退出':'全屏',1600) }
+    }
+   })()</script><style>
 #zzdialog{position:fixed;inset:0;margin:auto;height:fit-content;width:min(480px,94vw);max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contain;padding:0;isolation:isolate;line-height:1.5;letter-spacing:normal;white-space:normal;background:linear-gradient(135deg,#243144,#111b28 65%);border:1px solid #ffffff26;border-radius:20px;color:white;box-shadow:0 24px 70px #0008;color-scheme:dark}
 #zzdialog *{box-sizing:border-box;letter-spacing:normal;text-transform:none}
 #zzdialog .zhead{position:sticky;top:0;z-index:2;background:#222f40;display:flex;align-items:center;gap:8px;color:#ffda96;font:700 15px/1.4 system-ui,sans-serif;padding:4px 8px 4px 20px}
