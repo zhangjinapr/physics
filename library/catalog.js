@@ -15,11 +15,11 @@ const plans=Object.entries(packages).map(([key,[title,amount,term,count]])=>
  '<a class="option" href="'+planPath(key)+'"><strong>'+title+'</strong><span class="price">¥'+amount+'</span><span>'+term+'</span><span>离线 '+count+' 份/月</span><b>选择 →</b></a>'
 ).join('')
 const vipStart=`<style>#checkout{max-width:640px;margin:auto;overflow-wrap:anywhere}#checkout img{max-width:100%;height:auto}#checkout .btn{margin:12px 0}#checkout code{word-break:break-all}</style><article class="viphead"><div><h1>选择会员卡</h1><p>解锁高级演示，每月可下载离线版。</p><p>一次付费，到期不自动续费。</p></div><a class="soft" href="${planPath('return')}">已是会员？登录使用 →</a></article><div class="cards plan">${plans}</div>`
-const benefits=`<article class="compare"><h2>VIP 能解锁什么？</h2><p>基础演示免费，会员可使用以下功能。</p><div class="features">${Object.entries(topics).map(([slug,[title,desc]])=>'<a href="'+coursePath(slug)+'"><strong>'+title+'</strong><span>'+desc+'</span></a>').join('')}</div><div class="terms"><strong>离线授权怎么算？</strong><p>每月 1 日按北京时间重置额度。首次授权占 1 份，同一版本重复下载不占额度。已授权版本在会员到期后仍可使用。</p><p>已买断的课件可继续使用，无需再开会员。</p><a class="link" href="?checkout=account">查看我的课件 →</a></div></article>`
+const benefits=`<article class="compare"><h2>VIP 能解锁什么？</h2><p>初中三维实验 71 项可免费查看图片预览，有效期内的教师会员可在线操作，无需离线授权。原有 5 项专题演示保留免费功能和以下会员权益。</p><div class="features">${Object.entries(topics).map(([slug,[title,desc]])=>'<a href="'+coursePath(slug)+'"><strong>'+title+'</strong><span>'+desc+'</span></a>').join('')}</div><div class="terms"><strong>离线授权怎么算？</strong><p>每月 1 日按北京时间重置额度。首次授权占 1 份，同一版本重复下载不占额度。已授权版本在会员到期后仍可使用。</p><p>已买断的课件可继续使用，无需再开会员。</p><a class="link" href="?checkout=account">查看我的课件 →</a></div></article>`
 const parts={
 vip:vipStart+benefits,
 pay:`<article class="access"><small>教师个人版</small><h1>我的课件</h1><p>用购买时的邮箱登录，查看会员、下载课件或发送到邮箱。</p><a class="btn" href="?checkout=account">邮箱登录 →</a>　<a href="#product" class="link">免费演示</a></article>`,
-help:`<article><h1>使用帮助</h1><details open><summary>怎样免费演示？</summary><p>点开<a class="link" href="#product">课件</a>即可操作。带锁功能可以查看介绍和会员卡，点「×」继续免费演示。</p></details><details open><summary>如何开通会员？</summary><p>选择<a class="link" href="#vip">会员卡</a>，用邮箱验证码登录，再用支付宝付款。在微信中请先按提示用手机浏览器打开。</p></details><details open><summary>付款后仍显示锁？</summary><p>回到付款页核验权益，或用同一邮箱登录<a class="link" href="?checkout=account">我的课件</a>。从会员课件库打开演示，无需重复购买。</p></details><details open><summary>怎么下载或发送到邮箱？</summary><p>在「我的课件」点「下载」或「授权下载」。下载后可发送到注册邮箱，也可更换本次收件地址。用电脑浏览器打开 HTML 附件即可离线演示。</p></details></article>`
+help:`<article><h1>使用帮助</h1><details open><summary>怎样免费演示？</summary><p>在<a class="link" href="#product">课件库</a>中，标有“免费 + VIP”的专题可直接演示。初中三维课件可预览图片，登录有效会员后在线操作。带锁功能可以查看介绍和会员卡，点「×」继续免费演示。</p></details><details open><summary>如何开通会员？</summary><p>选择<a class="link" href="#vip">会员卡</a>，用邮箱验证码登录，再用支付宝付款。在微信中请先按提示用手机浏览器打开。</p></details><details open><summary>付款后仍显示锁？</summary><p>回到付款页核验权益，或用同一邮箱登录<a class="link" href="?checkout=account">我的课件</a>。从会员课件库打开演示，无需重复购买。</p></details><details open><summary>怎么下载或发送到邮箱？</summary><p>在「我的课件」点「下载」或「授权下载」。下载后可发送到注册邮箱，也可更换本次收件地址。用电脑浏览器打开 HTML 附件即可离线演示。</p></details></article>`
 }
 const paths=['M3 10 12 3l9 7v11h-7v-7h-4v7H3Z','M2 5l6 6 4-8 4 8 6-6-3 14H5Z','M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z','M3 5h18v14H3ZM10 9l5 3-5 3Z','M9 9a3 3 0 1 1 4 3q-1 1-1 2m0 3h.01M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0','M17 17l5 5M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0','M4 21a8 7 0 0 1 16 0M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0','M5 19 19 5M6 5h13v13','M6 4v16l13-8Z']
 const icon=n=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="'+(n===8?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[n]+'"/></svg>'
@@ -33,52 +33,79 @@ const books=[
  ['交流发电机',4,'高中','交变电流','对照线圈位置，观察交变电流如何产生。','ac'],
  ['充电器整流电路',3,'高中','桥式整流','切换电源方向，观察二极管如何改变电流路径。','charger']]
 let grade=0
+const courses=[[1,1,"0.开启科学探索之旅","单摆的周期","改摆长、摆幅和摆球质量，多次计时，限定小摆角","八上 "],[2,1,"1.机械运动","测量小车运动的速度","调斜面和计时点，比较全程与分段平均速度","八上 图 1.4-2"],[3,1,"2.声现象","真空罩中的闹钟","逐步抽气与放气，对比铃锤运动和声音变化","八上 图 2.1-4"],[4,1,"2.声现象","钢尺伸出长度与音调","固定初始拨动幅度，改伸出长度，慢放振动并对照频率","八上 图 2.2-2"],[5,1,"3.物态变化","海波和石蜡的熔化","同步观察固液状态和温度曲线，比较有无熔化平台","八上 图 3.2-2"],[6,1,"3.物态变化","水沸腾前后的温度变化","调火力，记录气泡和温度；同一气压下比较沸腾前后","八上 图 3.3-2"],[7,1,"4.光现象","小孔成像","改物距、屏距和孔径，追踪上下两点的光线与倒像","八上 图 4.1-7"],[8,1,"4.光现象","探究光的反射定律","改入射角，折转纸板，分辨反射光路和板上亮线","八上 图 4.2-3、4"],[9,1,"4.光现象","探究平面镜成像的特点","移动替代蜡烛，重合后记录两侧垂直距离并比较高度","八上 图 4.3-2"],[10,1,"4.光现象","光的折射","改入射角、交换介质，跟踪折射角并逆转光路","八上 图 4.4-2"],[11,1,"4.光现象","光的色散","转动三棱镜，在屏上分辨不同色光的偏折","八上 图 4.5-1"],[12,1,"5.透镜及其应用","凸透镜和凹透镜对光的作用","切换镜片与焦距，显示真实光线和反向延长线","八上 图 5.1-5、6"],[13,1,"5.透镜及其应用","探究凸透镜成像的规律","拖动物体跨过焦点和二倍焦距，比较像的性质","八上 图 5.3-2"],[14,1,"5.透镜及其应用","近视和远视的矫正","改眼轴与镜片，观察焦点相对视网膜的位置","八上 图 5.4-3、4"],[15,1,"5.透镜及其应用","制作望远镜","选择物镜与目镜，调镜筒长度，对比放大和清晰度","八上 图 5.5-2"],[16,1,"6.质量与密度","物质质量与体积的关系","换物质和体积，绘制质量与体积关系图并比较斜率","八上 图 6.2-2"],[17,1,"6.质量与密度","测量盐水的密度","称量倒出前后总质量，读量筒，分析残留的影响","八上 图 6.3-2"],[18,1,"6.质量与密度","测量小石块的密度","先称量再排水，比较未浸没和气泡造成的偏差","八上 图 6.3-3"],[19,2,"1.力","重力与质量的关系","逐次加挂钩码，绘制重力与质量图像","八下 图 7.3-2、3"],[20,2,"2.运动和力","阻力对物体运动的影响","同高释放，换水平面，比较停车距离并推理无阻力情形","八下 图 8.1-2"],[21,2,"2.运动和力","二力平衡的条件","调两力大小、方向和作用线，观察平动和转动","八下 图 8.2-3"],[22,2,"2.运动和力","滑动摩擦力的影响因素","改压力和粗糙程度，只有匀速拉动时才用拉力读数推算","八下 图 8.3-4"],[23,2,"2.运动和力","同一直线上二力的合成","拖动同向或反向的力，以相同伸长量比较等效合力","八下 图 8.4-2、3"],[24,2,"3.压强","压力与受力面积对海绵形变的影响","改砝码或翻转小桌，分组比较压强和凹陷","八下 图 9.1-3"],[25,2,"3.压强","液体压强的影响因素","调探头深度、方向和液体密度，读U形管液面差","八下 图 9.2-2"],[26,2,"3.压强","连通器","改容器形状与注水量，观察同种液体静止后的液面","八下 图 9.2-5"],[27,2,"3.压强","大气压的测量","倾斜玻璃管或改变气压，比较液柱长度与竖直高度","八下 图 9.3-3"],[28,2,"3.压强","制作简易活塞式抽水机","推拉活塞，剖视阀门开闭、压强差和水流","八下 图 9.4-2"],[29,2,"3.压强","气体压强与流速","改管径与流量，对比三处传感器读数","八下 图 9.5-4"],[30,2,"4.浮力","浮力大小的影响因素","独立改变排液体积、液体密度和浸没后的深度","八下 图 10.1-5"],[31,2,"4.浮力","浮力与排开液体重力的关系","收集溢水，比较两组称量差，验证阿基米德原理","八下 图 10.2-2"],[32,2,"4.浮力","鸡蛋在水和盐水中的浮沉","调盐水密度，观察沉底、悬浮和漂浮","八下 图 10.3-2"],[33,2,"4.浮力","制作微型密度计","调配重，放入不同液体，标定非均匀刻度","八下 图 10.4-2"],[34,2,"5.功和机械能","动能大小的影响因素","改钢球质量和释放高度，比较木块移动距离","八下 图 11.3-2"],[35,2,"5.功和机械能","滚摆和摆球的机械能转化","逐帧查看位置、速度和能量条，比较有无损耗","八下 图 11.4-3"],[36,2,"6.简单机械","杠杆平衡条件","拖动钩码和支点，改变拉力方向，标出垂直力臂","八下 图 12.1-3"],[37,2,"6.简单机械","定滑轮和动滑轮的特点","换装滑轮，比较拉力、方向与绳端位移","八下 图 12.3-4"],[38,2,"6.简单机械","测量滑轮组的机械效率","改绕绳方式、动滑轮重和负载，比较有用功与总功","八下 图 12.4-2"],[39,3,"1.内能","比较不同物质吸收热量的情况","同质量同功率加热水和油，比较温升和升温曲线","九全 图 13.1-2、3"],[40,3,"1.内能","气体扩散","抽开隔板，切换宏观颜色和微观粒子视图","九全 图 13.2-3"],[41,3,"1.内能","温度与扩散快慢","同时向冷热水中滴墨水，比较扩散范围，说明对流影响","九全 "],[42,3,"1.内能","做功改变空气的内能","快速压缩或膨胀，联动活塞、温度与粒子运动","九全 图 13.3-5"],[43,3,"2.内能的利用","四冲程汽油机","转曲轴，联动进排气门、活塞和气体状态","九全 图 14.2-5"],[44,3,"3.电流和电路","电荷间的相互作用","切换带电种类，观察吸引和排斥","九全 图 15.1-2"],[45,3,"3.电流和电路","小灯泡被短路","增加旁路，对比灯泡状态和电流路径，仅模拟","九全 图 15.2-8"],[46,3,"3.电流和电路","连接串联电路和并联电路","拖线搭建两种电路，测试干路和支路开关","九全 图 15.3-3、4"],[47,3,"3.电流和电路","用电流表测量电流","选接线柱和量程，串入不同位置，判断误接和读数","九全 图 15.4-3、5"],[48,3,"3.电流和电路","串联电路中各处电流的关系","移动电流表，换用不同灯泡，记录三点读数","九全 图 15.5-2"],[49,3,"3.电流和电路","并联电路干路与支路电流的关系","改支路负载，验证干路电流等于各支路电流之和","九全 图 15.5-3"],[50,3,"4.电压与电阻","用电压表测量电压","跨接不同元件，辨认极性、量程和示数","九全 图 16.1-5"],[51,3,"4.电压与电阻","串联用电器电压与电源电压的关系","改变两负载，逐个测量和求和","九全 图 16.2-2"],[52,3,"4.电压与电阻","并联支路电压与电源电压的关系","改支路电阻，对比各支路两端电压","九全 图 16.2-4"],[53,3,"4.电压与电阻","影响导体电阻大小的因素","控制温度，分别改变材料、长度和横截面积","九全 图 16.3-4"],[54,3,"4.电压与电阻","练习使用滑动变阻器","选择接线柱并移动滑片，高亮接入电路的电阻丝","九全 图 16.4-3"],[55,3,"5.欧姆定律","电阻一定时电流与电压的关系","调滑片并采样，绘制电流与电压关系图","九全 图 17.1-1"],[56,3,"5.欧姆定律","电压一定时电流与电阻的关系","换电阻后重新调到目标电压，未控制变量时提示","九全 图 17.1-5"],[57,3,"5.欧姆定律","用电流表和电压表测量电阻","多次测量定值电阻，检查接线并比较计算值","九全 图 17.3-2"],[58,3,"5.欧姆定律","测量小灯泡电阻","改灯泡两端电压，比较不同发光状态下的电阻","九全 图 17.3-2"],[59,3,"6.电功率","小灯泡电功率随电压变化","改实际电压，同步显示电流、功率和亮度","九全 图 18.2-4"],[60,3,"6.电功率","电热与电阻的关系","保持电流和时间相同，比较两侧U形管液面变化","九全 图 18.4-2"],[61,3,"6.电功率","电热与电流的关系","改变分流条件，对比等阻电热丝的发热效果","九全 图 18.4-3"],[62,3,"7.电与磁","研究磁体周围磁场的方向","拖磁针采样，切换条形和蹄形磁体，逐点描绘方向","九全 图 20.1-6、7"],[63,3,"7.电与磁","奥斯特实验","通断、反向电流，观察导线附近磁针偏转","九全 图 20.2-1"],[64,3,"7.电与磁","探究通电螺线管外部磁场的方向","换电流方向或绕向，对照磁针偏转和磁极","九全 图 20.2-3、4"],[65,3,"7.电与磁","制作简易电磁起重机","控制电流和匝数，定性比较吸引能力","九全 图 20.3-2"],[66,3,"7.电与磁","电磁继电器","分开控制与工作电路，慢放衔铁和触点切换","九全 图 20.3-6"],[67,3,"7.电与磁","通电导体棒在磁场中运动","分别反转电流与磁场，先预测再观察运动方向","九全 图 20.4-2"],[68,3,"7.电与磁","通电线圈在磁场中转动","逐帧观察受力，接入第163页换向器比较连续转动","九全 图 20.4-3、4"],[69,3,"7.电与磁","磁场中运动的导体产生感应电流的条件","改开闭、运动方向和磁场方向，看电流表偏转","九全 图 20.6-2"],[70,3,"7.电与磁","手摇发电机发电","调转速，观察两只反接LED和交变电流波形","九全 图 20.6-6"],[71,3,"8.电磁波及其应用","水流导光","改入射角，观察光在水与空气界面处的传播路径","九全 图 21.3-6"]]
+const gradeNames=['全部','八年级上册','八年级下册','九年级全册','专题演示','高中物理']
+let unit='',reopen=0
 const main=document.querySelector('main'),query=document.querySelector('#query')
 const chips=(arr,n,k)=>'<div class="filters">'+arr.map((a,i)=>'<button data-'+k+'="'+i+'" aria-pressed="'+(n===i)+'" class="'+(n===i?'selected':'')+'">'+a+'</button>').join('')+'</div>'
 const term=s=>s.normalize('NFKC').toLowerCase().replace(/\s+/g,'')
-const index=books.map(([title,,g,topic,desc,slug])=>{
- const [,benefit,keywords]=topics[slug]
- return term([title,g+'物理',topic,desc,benefit,keywords].join('·'))
-})
+const original=books.map(([title,p,g,topic,d,slug])=>({book:g==='初中'?4:5,chapter:g==='初中'?'初中专题演示':'高中物理',title,d,topic,slug,p,search:term([title,g+'物理',topic,d,...topics[slug],slug==='motor'?'直流电动机':''].join('·'))}))
+const entries=courses.map(([id,book,chapter,title,d,keys])=>({id,book,chapter,title,d,topic:gradeNames[book],search:term([title,'初中物理',gradeNames[book],chapter,d,keys,'3D 三维',String(id).padStart(2,'0')].join('·'))})).concat(original)
 const resetQuery=document.getElementById('clearQuery')
-const shelfKey='physics.catalog.selection'
+const shelfKey='physics.catalog.junior1'
 function restoreSelection(){
  try{
   const prev=JSON.parse(sessionStorage.getItem(shelfKey)||'null')
-  sessionStorage.removeItem(shelfKey)
-  if(!prev||prev.until<Date.now()||typeof prev.q!=='string'||![0,1,2].includes(prev.grade))return
-  query.value=prev.q
-  grade=prev.grade
+  if(!prev||prev.until<Date.now()||typeof prev.q!=='string'||!Number.isInteger(prev.grade)||!gradeNames[prev.grade])return
+  query.value=prev.q;grade=prev.grade
+  if(entries.some(x=>x.chapter===prev.unit&&x.book===grade))unit=prev.unit
+  reopen=+prev.y||0
  }catch{}
 }
 function rememberSelection(){
- const catalog={q:query.value,grade,until:Date.now()+1800000}
- try{sessionStorage.setItem(shelfKey,JSON.stringify(catalog))}catch{}
+ try{sessionStorage.setItem(shelfKey,JSON.stringify({grade,q:query.value,unit,y:scrollY,until:Date.now()+1800000}))}catch{}
 }
 function shelf(){
  const box=document.querySelector('#library')
  if(!box)return
  resetQuery.hidden=!query.value
  const words=query.value.trim().split(/[\s,，、]+/).filter(Boolean).map(term)
- const matches=books.map((_,i)=>words.every(w=>index[i].includes(w)||(w==='直流电动机'&&books[i][5]==='motor')))
- const total=matches.filter(Boolean).length
- const list=books.map(([title,p,g,topic,d,slug],i)=>{
-  if(!matches[i]||grade&&g!==['','初中','高中'][grade])return ''
-  return '<a class="thumb" href="'+coursePath(slug)+'"><span class="photo"><img src="'+thumbPath+p+'.webp" alt=""><i class="badge">免费 + VIP</i></span><strong>'+title+'</strong><small>'+g+' · '+topic+'</small></a>'
- }).filter(Boolean)
- const other=grade&&total
- const empty='<div class="empty"><div>'+(other?'当前学段没有匹配的课件':'没有找到匹配的课件')+'</div><button class="link" data-reset="'+(other?'grade':'all')+'">'+(other?'查看全部学段的 '+total+' 份结果':'清除筛选，查看全部课件')+'</button></div>'
- if(!box.firstChild)box.innerHTML='<div class="titleline"><h2>课件库</h2><div id="gradeChoices"></div></div><div class="results" role="status"></div><div class="shelf"></div>'
+ const allResults=entries.filter(x=>words.every(w=>x.search.includes(w)))
+ const list=allResults.filter(x=>(!grade||x.book===grade)&&(!unit||unit===x.chapter))
+ if(!box.firstChild)box.innerHTML='<div class="titleline"><h2>课件库</h2><div id="gradeChoices"></div></div><div class="sortbar"><div id="units"></div><span role="status" id="count"></span></div><div id="groups"></div>'
  const choices=box.querySelector('#gradeChoices')
  if(choices.dataset.active!==String(grade)){
   const focused=choices.contains(document.activeElement)
-  choices.innerHTML=chips(['全部','初中物理','高中物理'],grade,'grade')
+  choices.innerHTML=chips(gradeNames,grade,'grade')
   choices.dataset.active=grade
   if(focused)choices.querySelector('.selected').focus({preventScroll:true})
  }
- box.querySelector('.results').textContent=words.length?'找到 '+list.length+' 份课件':''
- box.querySelector('.shelf').innerHTML=list.join('')||empty
+ const sections=[...new Set(entries.filter(x=>(!grade||x.book===grade)&&x.id).map(x=>x.chapter))]
+ const units=document.getElementById('units')
+ units.innerHTML=sections.length?'<select id="unit" aria-label="按目录筛选"><option value="">全部主题</option>'+sections.map(k=>'<option value="'+k+'">'+(grade?'':gradeNames[entries.find(x=>x.chapter===k).book]+' · ')+k+'</option>').join('')+'</select>':''
+ const select=document.getElementById('unit')
+ if(select){select.value=unit;select.onchange=()=>{unit=select.value;if(unit&&!grade)grade=entries.find(x=>x.chapter===unit).book;shelf();document.getElementById('unit')?.focus({preventScroll:true})}}
+ document.getElementById('count').textContent=(words.length?'找到 ':'共 ')+list.length+' 份课件'
+ const groups=[...new Set(list.map(x=>x.chapter))]
+ const empty='<div class="empty"><p>没有找到匹配的课件</p><button class="link" data-reset="'+(allResults.length?'grade':'all')+'">'+(allResults.length?'查看全部 '+allResults.length+' 份结果':'清除筛选')+'</button></div>'
+ document.getElementById('groups').innerHTML=groups.map(k=>{
+ const items=list.filter(x=>x.chapter===k),first=items[0]
+ return '<section class="topic cols'+Math.min(3,items.length)+'"><h3>'+(first.id&&!grade?'<span>'+gradeNames[first.book]+'</span>':'')+k+'</h3><div class="shelf">'+items.map(x=>{
+ const image=x.id?'junior/'+x.id+'.webp':thumbPath+x.p+'.webp'
+ const url=x.id?'#preview/'+x.id:coursePath(x.slug)
+ return '<a class="thumb" href="'+url+'" '+(x.id?'data-preview="'+x.id+'"':'')+'><span class="photo"><img loading="lazy" decoding="async" src="'+image+'" alt=""><i class="badge">'+(x.id?'VIP · 预览':'免费 + VIP')+'</i></span><strong>'+x.title+'</strong><small>'+(x.id?'三维实验 · '+(grade?x.topic:x.chapter.split('.')[1]):x.topic)+'</small></a>'
+ }).join('')+'</div></section>'
+ }).join('')||'<div class="shelf">'+empty+'</div>'
+ if(reopen){const y=reopen;reopen=0;requestAnimationFrame(()=>{scrollTo(0,y);rememberSelection()})}
+ rememberSelection()
 }
+const preview=document.createElement('dialog')
+preview.className='juniorView'
+preview.setAttribute('aria-labelledby','previewTitle')
+document.body.append(preview)
+function present(id){
+ const x=entries.find(item=>item.id===id)
+ if(!x)return
+ preview.innerHTML='<button class="dismiss" aria-label="关闭预览">×</button><img alt="'+x.title+'实验预览" src="junior/'+id+'.webp"><div class="intro"><small>'+x.topic+' · '+x.chapter+'</small><h2 id="previewTitle">'+x.title+'</h2><p>'+x.d.replace(/^改(?!变)/,'改变')+'。</p><div class="launch"><a class="btn" href="https://zz-physics-checkout.pages.dev/junior/'+id+'">会员进入三维课堂 →</a><a class="link" href="#vip">查看会员权益</a></div><small>当前为图片预览。会员在线操作不占离线授权额度。</small></div>'
+ preview.querySelector('button').onclick=()=>preview.close()
+ preview.querySelectorAll('a').forEach(a=>a.onclick=()=>{rememberSelection();preview.close()})
+ if(!preview.open)preview.showModal()
+}
+preview.onclick=e=>{if(e.target===preview&&e.clientX<preview.getBoundingClientRect().left||e.target===preview&&e.clientX>preview.getBoundingClientRect().right)preview.close()}
+preview.onclose=()=>{if(location.hash.startsWith('#preview/'))history.replaceState(null,'','#product')}
+window.addEventListener('pagehide',()=>{if(document.querySelector('#library'))rememberSelection()})
+
+
 function activeNav(page){
  document.body.classList.toggle('library',page==='product')
  document.querySelectorAll('nav a').forEach(a=>{
@@ -90,9 +117,9 @@ function activeNav(page){
  const link=document.querySelector('nav a.on')
  document.title=(page==='product'?'教师课件库':link?.textContent.trim()||'教师课件库')+' · 张专注物理'
 }
-if(['','#product','#home'].includes(location.hash)&&!new URLSearchParams(location.search).has('checkout'))restoreSelection()
+if((location.hash.startsWith('#preview/')||['','#product','#home'].includes(location.hash))&&!new URLSearchParams(location.search).has('checkout'))restoreSelection()
 function render(){
- let k=location.hash.slice(1)
+ let k=location.hash.slice(1);const target=/^preview\/(\d+)$/.exec(k);if(!target&&preview.open)preview.close()
  const params=new URLSearchParams(location.search),choice=params.get('checkout')
  const book=books.find(b=>b[5]===params.get('lesson'))
  if(!k&&(choice==='account'||choice==='return'||Object.hasOwn(packages,choice))){
@@ -112,16 +139,17 @@ function render(){
  if(k==='home')k='product'
  activeNav(k)
  scrollTo(0,0)
- if(k==='product'){main.innerHTML='<div id="library"></div>';shelf()}
+ if(k==='product'){main.innerHTML='<div id="library"></div>';shelf();if(target)present(+target[1])}
  else{main.innerHTML=parts[k]}
 }
 main.addEventListener('click',e=>{
+ const card=e.target.closest('[data-preview]');if(card&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();rememberSelection();history.replaceState(null,'','#preview/'+card.dataset.preview);present(+card.dataset.preview);return}
  const b=e.target.closest('[data-grade]')
- if(b){grade=Number(b.dataset.grade);shelf();return}
+ if(b){unit="";grade=Number(b.dataset.grade);shelf();return}
  const reset=e.target.closest('[data-reset]')
  if(reset){
   if(reset.dataset.reset==='all')query.value=''
-  grade=0;shelf()
+  grade=0;unit="";shelf()
   main.querySelector('.thumb')?.focus({preventScroll:true})
   return
  }
@@ -132,7 +160,7 @@ query.oninput=()=>{resetQuery.hidden=!query.value;shelf()}
 query.form.onsubmit=e=>{
  e.preventDefault()
  query.blur()
- if(!document.querySelector('#library')){grade=0;location.hash='product'}
+ if(!document.querySelector('#library')){grade=0;unit='';location.hash='product'}
  else{shelf();scrollTo(0,0)}
 }
 function portal(){
