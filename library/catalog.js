@@ -39,7 +39,7 @@ let unit='',reopen=0
 const main=document.querySelector('main'),query=document.querySelector('#query')
 const chips=(arr,n,k)=>'<div class="filters">'+arr.map((a,i)=>'<button data-'+k+'="'+i+'" aria-pressed="'+(n===i)+'" class="'+(n===i?'selected':'')+'">'+a+'</button>').join('')+'</div>'
 const term=s=>s.normalize('NFKC').toLowerCase().replace(/\s+/g,'')
-const modelCourses=[]
+const modelCourses=[[101,5,"牛顿运动定律","水平传送带模型","调节带速、初速度和带长，对照滑痕、相对速度与发热量","力学 传送带 相对位移 摩擦力 临界 运动图像"],[102,5,"牛顿运动定律","倾斜传送带模型","改变坡度与摩擦因数，判断货箱会折返、随带运动，还是共速后再滑动","力学 斜面 上坡 下坡 静摩擦力 反向运动"]]
 const original=books.map(([title,p,g,topic,d,slug])=>({book:g==='初中'?4:5,chapter:g==='初中'?'电与磁专题':slug==='ac'?'交变电流':'电路应用',title,d,topic,slug,p,search:term([title,g+'物理',topic,d,...(topics[slug]||[]),slug==='motor'?'直流电动机':''].join('·'))}))
 const entries=courses.map(([id,book,chapter,title,d,keys])=>({id,book,chapter,title,d,topic:gradeNames[book],search:term([title,'初中物理',gradeNames[book],chapter,d,keys,'3D 三维'].join('·'))})).concat(original,modelCourses.map(([id,book,chapter,title,d,keys])=>({id,book,chapter,title,d,topic:gradeNames[book],search:term([title,gradeNames[book],chapter,d,keys].join('·'))})))
 // Display numbers only: never use these for a URL, asset key, purchase or grant.
