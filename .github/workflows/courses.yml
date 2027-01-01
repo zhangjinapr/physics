@@ -7,7 +7,8 @@ on:
   schedule:
     - cron: '23 0,6,12,18 * * *'
 permissions:
-  contents: read
+  contents: write
+  pages: write
 concurrency:
   group: course-publisher
   cancel-in-progress: false
@@ -19,10 +20,43 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          persist-credentials: false
+          persist-credentials: true
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 24
-      - name: 验证公开合集可访问性
+      - name: 安装锁定的 HTML 解析器
         run: |
-          node -e "fetch('https://api.bilibili.com/x/polymer/web-space/seasons_series_list?mid=3546652428208361&page_num=1&page_size=20',{headers:{Referer:'https://www.bilibili.com/'}}).then(r=>r.json()).then(j=>{console.log(j.code,j.data?.items_lists?.page);if(!j.data?.items_lists?.seasons_list?.length)process.exitCode=1})"
+          npm install --global pnpm@11.25.0
+          pnpm --dir .github/courses install --ignore-scripts --frozen-lockfile
+      - name: 核对作者、合集、分集和封面，生成网页与助手索引
+        run: |
+          node .github/courses/check.mjs
+          node .github/courses/publish.mjs
+          node --check course-guide.js
+      - name: 只提交课程相关文件，若分支已更新则安全退出
+        id: publish
+        run: |
+          git add .github/courses/state.json index.html courses junior senior about learn covers course-index.json course-guide*.js
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m '自动更新 B 站课程、封面与 AI 索引'
+          git push origin HEAD:main
+          echo "changed=yes" >> "$GITHUB_OUTPUT"
+      - name: 请求 Pages 构建并验证上线
+        if: steps.publish.outputs.changed == 'yes' || github.event_name != 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          check() {
+            curl -fsSL --max-time 15 "https://www.zhangzhuanzhu.com/course-index.json?sync=$GITHUB_RUN_ID-$1" | cmp -s - course-index.json &&
+            curl -fsSL --max-time 15 "https://www.zhangzhuanzhu.com/?sync=$GITHUB_RUN_ID-$1" | cmp -s - index.html
+          }
+          if check initial; then exit 0; fi
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+          for i in {1..12}; do
+            sleep 10
+            if check "$i"; then exit 0; fi
+          done
+          exit 1
+
