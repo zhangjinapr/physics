@@ -39,12 +39,13 @@ let unit='',reopen=0
 const main=document.querySelector('main'),query=document.querySelector('#query')
 const chips=(arr,n,k)=>'<div class="filters">'+arr.map((a,i)=>'<button data-'+k+'="'+i+'" aria-pressed="'+(n===i)+'" class="'+(n===i?'selected':'')+'">'+a+'</button>').join('')+'</div>'
 const term=s=>s.normalize('NFKC').toLowerCase().replace(/\s+/g,'')
-const modelCourses=[[101,5,"牛顿运动定律","水平传送带模型","调节带速、初速度和带长，对照滑痕、相对速度与发热量","力学 传送带 相对位移 摩擦力 临界 运动图像"],[102,5,"牛顿运动定律","倾斜传送带模型","改变坡度与摩擦因数，判断货箱会折返、随带运动，还是共速后再滑动","力学 斜面 上坡 下坡 静摩擦力 反向运动"],[103,5,"直线运动","追及相遇问题","调节发车时间与加速度，用速度图的面积和位置图的交点判断相遇次数","追赶 汽车 速度图像 位移 刹车 制动 最小间距 匀变速"],[104,5,"牛顿运动定律","滑块与木板模型","比较光滑与粗糙地面，观察滑块在板边共速、滑出或与木板一起减速","板块模型 木板 物块 滑动摩擦 动量守恒 相对位移 临界条件"],[105,5,"动量与碰撞","一维碰撞与动量守恒","改变质量比和恢复系数，观察弹性碰撞、反弹和粘连，追踪质心与能量损失","动量定理 弹性碰撞 非弹性碰撞 完全非弹性碰撞 质心 冲量"]]
+const modelCourses=[[101,5,"牛顿运动定律","水平传送带模型","调节带速、初速度和带长，对照滑痕、相对速度与发热量","力学 传送带 相对位移 摩擦力 临界 运动图像"],[102,5,"牛顿运动定律","倾斜传送带模型","改变坡度与摩擦因数，判断货箱会折返、随带运动，还是共速后再滑动","力学 斜面 上坡 下坡 静摩擦力 反向运动"],[103,5,"直线运动","追及相遇问题","调节发车时间与加速度，用速度图的面积和位置图的交点判断相遇次数","追赶 汽车 速度图像 位移 刹车 制动 最小间距 匀变速"],[104,5,"牛顿运动定律","滑块与木板模型","比较光滑与粗糙地面，观察滑块在板边共速、滑出或与木板一起减速","板块模型 木板 物块 滑动摩擦 动量守恒 相对位移 临界条件"],[105,5,"动量与碰撞","一维碰撞与动量守恒","改变质量比和恢复系数，观察弹性碰撞、反弹和粘连，追踪质心与能量损失","动量定理 弹性碰撞 非弹性碰撞 完全非弹性碰撞 质心 冲量"],[106,5,"直线运动","自由落体与等时摄影","改变两球的质量、高度与释放时刻，用等时位置和光电门读数研究自由落体","自由落体 竖直运动 比例法 下落时间 重力 加速度"],[107,5,"直线运动","打点计时器与纸带分析","观察计时器随小车运动打点，选择计数间隔，用纸带读数计算速度和加速度","纸带 逐差法 计数点 打点周期 频率 匀变速 实验 测量误差"]]
 const original=books.map(([title,p,g,topic,d,slug])=>({book:g==='初中'?4:5,chapter:g==='初中'?'电与磁专题':slug==='ac'?'交变电流':'电路应用',title,d,topic,slug,p,search:term([title,g+'物理',topic,d,...(topics[slug]||[]),slug==='motor'?'直流电动机':''].join('·'))}))
 const entries=courses.map(([id,book,chapter,title,d,keys])=>({id,book,chapter,title,d,topic:gradeNames[book],search:term([title,'初中物理',gradeNames[book],chapter,d,keys,'3D 三维'].join('·'))})).concat(original,modelCourses.map(([id,book,chapter,title,d,keys])=>({id,book,chapter,title,d,topic:gradeNames[book],search:term([title,gradeNames[book],chapter,d,keys].join('·'))})))
 // Display numbers only: never use these for a URL, asset key, purchase or grant.
-const groupOrder=[...new Set(entries.map(e=>e.book+'|'+e.chapter))]
-entries.sort((a,b)=>a.book-b.book||groupOrder.indexOf(a.book+'|'+a.chapter)-groupOrder.indexOf(b.book+'|'+b.chapter))
+const groupOrder=["1|0.开启科学探索之旅","1|1.机械运动","1|2.声现象","1|3.物态变化","1|4.光现象","1|5.透镜及其应用","1|6.质量与密度","2|1.力","2|2.运动和力","2|3.压强","2|4.浮力","2|5.功和机械能","2|6.简单机械","3|1.内能","3|2.内能的利用","3|3.电流和电路","3|4.电压与电阻","3|5.欧姆定律","3|6.电功率","3|7.电与磁","3|8.电磁波及其应用","4|电与磁专题","5|交变电流","5|电路应用","5|牛顿运动定律","5|直线运动","5|动量与碰撞"]
+const rank=e=>{const n=groupOrder.indexOf(e.book+'|'+e.chapter);return n<0?groupOrder.length:n}
+entries.sort((a,b)=>a.book-b.book||rank(a)-rank(b)||a.chapter.localeCompare(b.chapter,'zh-CN'))
 entries.forEach((x,i)=>{x.no=String(i+1).padStart(3,'0');x.search+=term('·'+gradeNames[x.book]+'·'+x.chapter)})
 const numberLabel=x=>'<span class="lessonNo">'+x.no+'</span>'
 const cover=x=>x.id?(x.id>100?'models/':'junior/')+x.id+'.webp':thumbPath+x.p+'.webp'
