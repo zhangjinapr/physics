@@ -1,0 +1,28 @@
+name: B站课程同步与发布
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/courses.yml','.github/courses/**']
+  schedule:
+    - cron: '23 0,6,12,18 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: course-publisher
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: github.repository == 'zhangjinapr/physics' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+      - name: 验证公开合集可访问性
+        run: |
+          node -e "fetch('https://api.bilibili.com/x/polymer/web-space/seasons_series_list?mid=3546652428208361&page_num=1&page_size=20',{headers:{Referer:'https://www.bilibili.com/'}}).then(r=>r.json()).then(j=>{console.log(j.code,j.data?.items_lists?.page);if(!j.data?.items_lists?.seasons_list?.length)process.exitCode=1})"
