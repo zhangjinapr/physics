@@ -4,7 +4,7 @@ import {setTimeout as delay} from 'node:timers/promises'
 const uid='3546652428208361',api='https://api.bilibili.com/x/',base='https://www.bilibili.com/video/'
 const safe=t=>typeof t==='string'&&t.length<=220&&!/[<>\x00-\x1f]/.test(t)
 const omit=/付费|咨询|一对一|1\s*v\s*1|直播|报名|广告|推广|会员专属|充电专属|招生|团购|加微|私信|https?:/i
-const course=/物理|高考|中考|答疑|力学|电学|光学|电磁|浮力|机械能|电路|压强|运动学/
+const course=/物理|新课|专题|课堂|同步课|电学|真题|高考|中考|答疑|力学|电学|光学|电磁|浮力|机械能|电路|压强|运动学/
 export function grade(s){
  const t=s.replace(/初二|八年级|8年级/g,'八').replace(/初三|九年级|9年级/g,'九').replace(/七年级|初一|7年级/g,'七').replace(/[\s·（()）册]/g,'')
  return t.match(/[八九][上下]/)?.[0]||(/高[一二三中考]|必修/.test(t)?'高中':/中考/.test(t)?'中考':/七[上下]|初中|[七八九]物理/.test(t)?'初中':'')
@@ -45,7 +45,7 @@ export async function sync(rows){
  if(seen.has(id))return
  const prior=byId(id),d=seed||await view(id)
  if(!safe(d.title)||!prior.length&&omit.test(d.title)||d.state!==0||!d.rights||d.rights.pay||d.rights.is_stein_gate||d.is_paid)return
- if(!prior.length&&(!course.test(group+d.title)||!group&&d.tid!==208))return
+ if(!prior.length&&(!/物理|力学|电学|光学|浮力|电磁|机械能|电路|压强|运动学|科版|中考|高考|每日答疑/.test(group+d.title)||!group&&d.tid!==208))return
  assert(d.pages?.length&&d.pages.length===d.videos&&new Set(d.pages.map(p=>p.cid)).size===d.pages.length,'分集不完整 '+id)
  const exclusive=Boolean(d.rights.is_upower_exclusive||d.is_upower_exclusive||d.is_upower_play)
  const cover='/covers/'+id+'.webp',pic=d.pic.replace(/^http:/,'https:')
@@ -56,7 +56,7 @@ export async function sync(rows){
  const old=prior.find(c=>c.cid===cid)||prior.find(c=>!c.cid&&c.url===url)
  const source=multi?p.part:d.title
  if(!safe(source)||!old&&omit.test(source)||!old&&/^动画/.test(source))return
- const g=old?.grade||grade(source)||grade(d.title)||grade(section)||grade(group)
+ const g=old?.grade||grade(source)||grade(d.title)||grade(section)||grade(group)||(/物理|答疑/.test(group+d.title)?'物理专题':'')
  if(!g){notes.push('待分级 '+id);return}
  const title=old&&(!old.source||old.source===source||old.custom||!multi&&!old.auto)?old.title:source.replace(/^.*?(?=第\s*\d+\s*讲)/,'').replace(/^新课\s*/,'').replace(/^第\s*(\d+)\s*讲[ ：:·]+/,'第 $1 讲 · ')
  return {old,row:{...(old||{auto:true,published:d.pubdate,...chapter(g,source,section,group,rows)}),grade:g,title,url,cover,cid,source,pic,exclusive}}
@@ -118,9 +118,9 @@ export async function sync(rows){
  offset=f.offset
  }
  }catch(e){notes.push('动态补查失败 '+e.message)}
- rows.sort((a,b)=>['八上','八下','九上','九下','高中','中考','初中'].indexOf(a.grade)-['八上','八下','九上','九下','高中','中考','初中'].indexOf(b.grade)||a.num-b.num)
+ rows.sort((a,b)=>['八上','八下','九上','九下','高中','中考','初中','物理专题'].indexOf(a.grade)-['八上','八下','九上','九下','高中','中考','初中'].indexOf(b.grade)||a.num-b.num)
  const live=rows.filter(r=>!r.unavailable)
  assert(live.length>=100&&new Set(live.map(r=>r.url)).size===live.length,'目录异常或地址冲突')
  console.log({groups:groups.size,verified:seen.size,added:added.length,moved:moved.length,archived:archived.length,live:live.length,notes})
- return {added,notes,archived,seen}
+ return {added,notes,archived,seen,groups}
 }

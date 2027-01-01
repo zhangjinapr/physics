@@ -36,7 +36,7 @@ jobs:
       - name: 只提交课程相关文件，若分支已更新则安全退出
         id: publish
         run: |
-          git add .github/courses/state.json index.html courses junior senior about learn covers course-index.json course-guide*.js
+          git add .github/courses/state.json index.html courses junior senior about learn covers course-sync.json course-index.json course-guide*.js
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -49,6 +49,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           check() {
+            curl -fsSL --max-time 15 "https://www.zhangzhuanzhu.com/course-sync.json?sync=$GITHUB_RUN_ID-$1" | cmp -s - course-sync.json &&
             curl -fsSL --max-time 15 "https://www.zhangzhuanzhu.com/course-index.json?sync=$GITHUB_RUN_ID-$1" | cmp -s - course-index.json &&
             curl -fsSL --max-time 15 "https://www.zhangzhuanzhu.com/?sync=$GITHUB_RUN_ID-$1" | cmp -s - index.html
           }
