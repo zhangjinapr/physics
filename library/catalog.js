@@ -15,7 +15,7 @@ const plans=Object.entries(packages).map(([key,[title,amount,term,count]])=>
  '<a class="option" href="'+planPath(key)+'"><strong>'+title+'</strong><span class="price">¥'+amount+'</span><span>'+term+'</span><span>离线 '+count+' 份/月</span><b>选择 →</b></a>'
 ).join('')
 const vipStart=`<style>#checkout{max-width:640px;margin:auto;overflow-wrap:anywhere}#checkout img{max-width:100%;height:auto}#checkout .btn{margin:12px 0}#checkout code{word-break:break-all}</style><article class="viphead"><div><h1>选择会员卡</h1><p>解锁高级演示，每月可下载离线版。</p><p>一次付费，到期不自动续费。</p></div><a class="soft" href="${planPath('return')}">已是会员？登录使用 →</a></article><div class="cards plan">${plans}</div>`
-const benefits=`<article class="compare"><h2>VIP 能解锁什么？</h2><p>71 项初中实验均可免费调参、旋转模型和观察读数。VIP 教学开放分步探究、实验记录与课堂挑战。VIP 可下载单份离线课件，与原有专题共用每月额度，在线使用不扣份数。</p><div class="features">${Object.entries(topics).map(([slug,[title,desc]])=>'<a href="'+coursePath(slug)+'"><strong>'+title+'</strong><span>'+desc+'</span></a>').join('')}</div><div class="terms"><strong>离线授权怎么算？</strong><p>月卡每月 5 份，季卡每月 10 份，年卡每月 20 份。每月 1 日按北京时间重置额度。首次授权占 1 份，同一版本重复下载不占额度。已授权版本在会员到期后仍可使用。</p><p>已买断的课件可继续使用，无需再开会员。</p><a class="link" href="?checkout=account">查看我的课件 →</a></div></article>`
+const benefits=`<article class="compare"><h2>VIP 能解锁什么？</h2><p>课件库的三维实验可免费调参、旋转模型和观察读数。VIP 教学开放分步探究、实验记录与课堂挑战。VIP 可下载单份离线课件，与原有专题共用每月额度，在线使用不扣份数。</p><div class="features">${Object.entries(topics).map(([slug,[title,desc]])=>'<a href="'+coursePath(slug)+'"><strong>'+title+'</strong><span>'+desc+'</span></a>').join('')}</div><div class="terms"><strong>离线授权怎么算？</strong><p>月卡每月 5 份，季卡每月 10 份，年卡每月 20 份。每月 1 日按北京时间重置额度。首次授权占 1 份，同一版本重复下载不占额度。已授权版本在会员到期后仍可使用。</p><p>已买断的课件可继续使用，无需再开会员。</p><a class="link" href="?checkout=account">查看我的课件 →</a></div></article>`
 const parts={
 vip:vipStart+benefits,
 pay:`<article class="access"><small>教师个人版</small><h1>我的课件</h1><p>用购买时的邮箱登录，查看会员、下载课件或发送到邮箱。</p><a class="btn" href="?checkout=account">邮箱登录 →</a>　<a href="#product" class="link">免费演示</a></article>`,
@@ -25,7 +25,7 @@ const paths=['M3 10 12 3l9 7v11h-7v-7h-4v7H3Z','M2 5l6 6 4-8 4 8 6-6-3 14H5Z','M
 const icon=n=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="'+(n===8?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[n]+'"/></svg>'
 const pages=['home','vip','product','pay','help']
 document.querySelector('aside').innerHTML='<a href="#product" class="brand"><svg viewBox="0 0 40 40"><g stroke="#24e1c1" stroke-width="2.5" fill="none"><ellipse cx="20" cy="20" rx="18" ry="7" transform="rotate(42 20 20)"/><ellipse cx="20" cy="20" rx="18" ry="7" transform="rotate(-42 20 20)"/></g><circle cx="20" cy="20" r="4" fill="#ffdc91"/></svg>张专注物理</a><nav>'+['首页','VIP 会员','课件库','我的课件','使用帮助'].map((x,i)=>i===0?'<a href="https://www.zhangzhuanzhu.com/">'+icon(0)+'官网首页</a>':(i===4?'<hr>':'')+'<a href="#'+pages[i]+'">'+icon(i)+x+'</a>').join('')+'</nav><a class="out" href="https://www.zhangzhuanzhu.com/">'+icon(7)+'返回官网</a>'
-document.querySelector('.top').innerHTML='<form class="search">'+icon(5)+'<input id="query" type="search" aria-label="搜索课件" placeholder="搜索课件或知识点" maxlength="64" enterkeyhint="search"><button type="button" aria-label="清空搜索" id="clearQuery" hidden>×</button></form><div class="row"><a class="gold" href="#vip">'+icon(1)+'会员权益</a><a class="account" href="#pay" aria-label="我的课件">'+icon(6)+'<span>我的课件</span></a></div>'
+document.querySelector('.top').innerHTML='<form class="search">'+icon(5)+'<input id="query" type="search" aria-label="搜索课件" placeholder="搜索编号、课件或知识点" maxlength="64" enterkeyhint="search"><button type="button" aria-label="清空搜索" id="clearQuery" hidden>×</button></form><div class="row"><a class="gold" href="#vip">'+icon(1)+'会员权益</a><a class="account" href="#pay" aria-label="我的课件">'+icon(6)+'<span>我的课件</span></a></div>'
 const books=[
  ['直流发电机',1,'初中','电磁感应','线圈转过半周，外电路电流为何不反向？','basic'],
  ['电动机',2,'初中','磁场对电流的作用','接通电路，观察线圈受力和转动方向。','motor'],
@@ -39,8 +39,19 @@ let unit='',reopen=0
 const main=document.querySelector('main'),query=document.querySelector('#query')
 const chips=(arr,n,k)=>'<div class="filters">'+arr.map((a,i)=>'<button data-'+k+'="'+i+'" aria-pressed="'+(n===i)+'" class="'+(n===i?'selected':'')+'">'+a+'</button>').join('')+'</div>'
 const term=s=>s.normalize('NFKC').toLowerCase().replace(/\s+/g,'')
-const original=books.map(([title,p,g,topic,d,slug])=>({book:g==='初中'?4:5,chapter:g==='初中'?'初中专题演示':'高中物理',title,d,topic,slug,p,search:term([title,g+'物理',topic,d,...topics[slug],slug==='motor'?'直流电动机':''].join('·'))}))
-const entries=courses.map(([id,book,chapter,title,d,keys])=>({id,book,chapter,title,d,topic:gradeNames[book],search:term([title,'初中物理',gradeNames[book],chapter,d,keys,'3D 三维',String(id).padStart(2,'0')].join('·'))})).concat(original)
+const modelCourses=[]
+const original=books.map(([title,p,g,topic,d,slug])=>({book:g==='初中'?4:5,chapter:g==='初中'?'电与磁专题':slug==='ac'?'交变电流':'电路应用',title,d,topic,slug,p,search:term([title,g+'物理',topic,d,...(topics[slug]||[]),slug==='motor'?'直流电动机':''].join('·'))}))
+const entries=courses.map(([id,book,chapter,title,d,keys])=>({id,book,chapter,title,d,topic:gradeNames[book],search:term([title,'初中物理',gradeNames[book],chapter,d,keys,'3D 三维'].join('·'))})).concat(original,modelCourses.map(([id,book,chapter,title,d,keys])=>({id,book,chapter,title,d,topic:gradeNames[book],search:term([title,gradeNames[book],chapter,d,keys].join('·'))})))
+// Display numbers only: never use these for a URL, asset key, purchase or grant.
+const groupOrder=[...new Set(entries.map(e=>e.book+'|'+e.chapter))]
+entries.sort((a,b)=>a.book-b.book||groupOrder.indexOf(a.book+'|'+a.chapter)-groupOrder.indexOf(b.book+'|'+b.chapter))
+entries.forEach((x,i)=>{x.no=String(i+1).padStart(3,'0');x.search+=term('·'+gradeNames[x.book]+'·'+x.chapter)})
+const numberLabel=x=>'<span class="lessonNo">'+x.no+'</span>'
+const cover=x=>x.id?(x.id>100?'models/':'junior/')+x.id+'.webp':thumbPath+x.p+'.webp'
+function matches(x,w){
+ const serial=/^(?:#|第|编号)?(\d+)号?$/.exec(w)
+ return serial?Number(serial[1])===Number(x.no):x.search.includes(w)
+}
 const resetQuery=document.getElementById('clearQuery')
 const shelfKey='physics.catalog.junior1'
 function restoreSelection(){
@@ -60,7 +71,7 @@ function shelf(){
  if(!box)return
  resetQuery.hidden=!query.value
  const words=query.value.trim().split(/[\s,，、]+/).filter(Boolean).map(term)
- const allResults=entries.filter(x=>words.every(w=>x.search.includes(w)))
+ const allResults=entries.filter(x=>words.every(w=>matches(x,w)))
  const list=allResults.filter(x=>(!grade||x.book===grade)&&(!unit||unit===x.chapter))
  if(!box.firstChild)box.innerHTML='<div class="titleline"><h2>课件库</h2><div id="gradeChoices"></div></div><div class="sortbar"><div id="units"></div><span role="status" id="count"></span></div><div id="groups"></div>'
  const choices=box.querySelector('#gradeChoices')
@@ -70,20 +81,20 @@ function shelf(){
   choices.dataset.active=grade
   if(focused)choices.querySelector('.selected').focus({preventScroll:true})
  }
- const sections=[...new Set(entries.filter(x=>(!grade||x.book===grade)&&x.id).map(x=>x.chapter))]
+ const sections=[...new Set(entries.filter(x=>(!grade||x.book===grade)).map(x=>x.chapter))]
  const units=document.getElementById('units')
  units.innerHTML=sections.length?'<select id="unit" aria-label="按目录筛选"><option value="">全部主题</option>'+sections.map(k=>'<option value="'+k+'">'+(grade?'':gradeNames[entries.find(x=>x.chapter===k).book]+' · ')+k+'</option>').join('')+'</select>':''
  const select=document.getElementById('unit')
  if(select){select.value=unit;select.onchange=()=>{unit=select.value;if(unit&&!grade)grade=entries.find(x=>x.chapter===unit).book;shelf();document.getElementById('unit')?.focus({preventScroll:true})}}
  document.getElementById('count').textContent=(words.length?'找到 ':'共 ')+list.length+' 份课件'
- const groups=[...new Set(list.map(x=>x.chapter))]
+ const groups=[...new Set(list.map(x=>x.book+'|'+x.chapter))]
  const empty='<div class="empty"><p>没有找到匹配的课件</p><button class="link" data-reset="'+(allResults.length?'grade':'all')+'">'+(allResults.length?'查看全部 '+allResults.length+' 份结果':'清除筛选')+'</button></div>'
  document.getElementById('groups').innerHTML=groups.map(k=>{
- const items=list.filter(x=>x.chapter===k),first=items[0]
- return '<section class="topic cols'+Math.min(3,items.length)+'"><h3>'+(first.id&&!grade?'<span>'+gradeNames[first.book]+'</span>':'')+k+'</h3><div class="shelf">'+items.map(x=>{
- const image=x.id?'junior/'+x.id+'.webp':thumbPath+x.p+'.webp'
+ const items=list.filter(x=>x.book+'|'+x.chapter===k),first=items[0]
+ return '<section class="topic cols'+Math.min(3,items.length)+'"><h3>'+(first.id&&!grade?'<span>'+gradeNames[first.book]+'</span>':'')+first.chapter+'</h3><div class="shelf">'+items.map(x=>{
+ const image=cover(x)
  const url=x.id?'#preview/'+x.id:coursePath(x.slug)
- return '<a class="thumb" href="'+url+'" '+(x.id?'data-preview="'+x.id+'"':'')+'><span class="photo"><img loading="lazy" decoding="async" src="'+image+'" alt=""><i class="badge">'+(x.id?'免费演示 + VIP':'免费 + VIP')+'</i></span><strong>'+x.title+'</strong><small>'+(x.id?'三维实验 · '+(grade?x.topic:x.chapter.split('.')[1]):x.topic)+'</small></a>'
+ return '<a class="thumb" href="'+url+'" '+(x.id?'data-preview="'+x.id+'"':'')+'><span class="photo"><img loading="lazy" decoding="async" src="'+image+'" alt=""><i class="badge">'+(x.id?'免费演示 + VIP':'免费 + VIP')+'</i></span><strong>'+numberLabel(x)+x.title+'</strong><small>'+(x.id?x.topic+' · '+x.chapter.replace(/^\d+\./,''):x.topic)+'</small></a>'
  }).join('')+'</div></section>'
  }).join('')||'<div class="shelf">'+empty+'</div>'
  if(reopen){const y=reopen;reopen=0;requestAnimationFrame(()=>{scrollTo(0,y);rememberSelection()})}
@@ -96,7 +107,7 @@ document.body.append(preview)
 function present(id){
  const x=entries.find(item=>item.id===id)
  if(!x)return
- preview.innerHTML='<button class="dismiss" aria-label="关闭预览">×</button><img alt="'+x.title+'实验预览" src="junior/'+id+'.webp"><div class="intro"><small>'+x.topic+' · '+x.chapter+'</small><h2 id="previewTitle">'+x.title+'</h2><p>'+x.d.replace(/^改(?!变)/,'改变')+'。</p><div class="launch"><a class="btn" href="https://zz-physics-checkout.pages.dev/junior/'+id+'">免费演示 →</a><a class="link" href="https://zz-physics-checkout.pages.dev/junior/'+id+'#vip">VIP 教学</a><a class="link" href="https://zz-physics-checkout.pages.dev/junior/'+id+'#download">↓ VIP 下载</a></div><small>调参和观察免费。会员可记录数据、进行课堂挑战、下载离线课件。<a href="#vip" class="link">查看权益</a></small></div>'
+ preview.innerHTML='<button class="dismiss" aria-label="关闭预览">×</button><img alt="'+x.title+'实验预览" src="'+cover(x)+'"><div class="intro"><small>'+x.topic+' · '+x.chapter+'</small><h2 id="previewTitle">'+numberLabel(x)+x.title+'</h2><p>'+x.d.replace(/^改(?!变)/,'改变')+'。</p><div class="launch"><a class="btn" href="https://zz-physics-checkout.pages.dev/junior/'+id+'">免费演示 →</a><a class="link" href="https://zz-physics-checkout.pages.dev/junior/'+id+'#vip">VIP 教学</a><a class="link" href="https://zz-physics-checkout.pages.dev/junior/'+id+'#download">↓ VIP 下载</a></div><small>调参和观察免费。会员可记录数据、进行课堂挑战、下载离线课件。<a href="#vip" class="link">查看权益</a></small></div>'
  preview.querySelector('button').onclick=()=>preview.close()
  preview.querySelectorAll('a').forEach(a=>a.onclick=()=>{rememberSelection();preview.close()})
  if(!preview.open)preview.showModal()
