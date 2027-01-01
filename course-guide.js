@@ -128,7 +128,7 @@ if(list.length)add(out,'p','点击课程去 B 站观看。')
 else if(!answers[intent])add(out,'p','还没找到对应课程。请补充年级和知识点，例如“八上凸透镜成像”。')
 for(const r of list.slice(0,3)){
 const a=add(out,'a','');a.href=r.url;a.target='_blank';a.rel='noopener noreferrer'
-add(a,'img','').src=r.cover;add(a,'span',r.grade+' · '+r.title+(r.exclusive?' · 充电专属':''));add(a,'b','↗')
+add(a,'img','').src=r.cover;add(a,'span',r.grade+' · '+r.title);add(a,'b','↗')
 }
 out.scrollTop=0
 }

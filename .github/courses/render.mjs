@@ -6,7 +6,7 @@ const read=f=>fs.readFileSync(f,'utf8').replaceAll('\r','')
 const write=(f,h)=>fs.writeFileSync(f,h)
 const grades=['八上','八下','九上','九下','高中'],paths=['junior/8a/','junior/8b/','junior/9a/','junior/9b/','senior/']
 const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const title=r=>esc(r.title)+(r.exclusive?' · 充电专属':'')
+const title=r=>esc(r.title)
 const attr=(n,k)=>n.attrs?.find(a=>a.name===k)?.value
 function* walk(n){yield n;for(const c of n.childNodes||[])yield*walk(c)}
 const scope=n=>' '+n.attrs.find(a=>a.name.startsWith('data-astro-cid-')).name
@@ -46,7 +46,7 @@ export function render(before,all){
  .replaceAll('再做专题 6','再练习判断像的性质').replaceAll('再练专题6','再练习判断像的性质')
  .replaceAll('专题 6 · 凸透镜成像规律 ↗','凸透镜成像规律 ↗')
  .replaceAll('B 站免费课','B 站课程').replaceAll('电路故障免费课','电路故障专题课').replaceAll('免费课专题','课程专题')
- .replaceAll('下列视频可在哔哩哔哩免费观看，无需购买专题课。','点击下方课程前往哔哩哔哩，部分视频为充电专属。')
+ .replaceAll('下列视频可在哔哩哔哩免费观看，无需购买专题课。','点击下方课程前往哔哩哔哩。')
  .replace(/"name":"专题\s*6 · (凸透镜练习|成像练习)","url":"\/junior\/8a\/"/g,'"name":"八上课程目录","url":"/junior/8a/"')
  const edits=[],nodes=[...walk(parse(html,{sourceCodeLocationInfo:true}))]
  const one=(k,v)=>{const n=nodes.find(n=>attr(n,k)===v);assert(n,f+' missing '+v);return n}
@@ -101,7 +101,7 @@ export function render(before,all){
  if(g)html=html.replace(/(<script[^>]*application\/ld\+json[^>]*>)(.*?)(<\/script>)/gs,(m,a,b,z)=>{
  const j=JSON.parse(b),p=(j['@graph']||[j]).find(t=>t['@type']==='CollectionPage')
  if(!p)return m
- p.mainEntity.itemListElement=group.map((r,i)=>({'@type':'ListItem',position:i+1,name:g+' · '+r.chapter+' · '+r.title+(r.exclusive?' · 充电专属':''),url:r.url}))
+ p.mainEntity.itemListElement=group.map((r,i)=>({'@type':'ListItem',position:i+1,name:g+' · '+r.chapter+' · '+r.title,url:r.url}))
  if('numberOfItems' in p.mainEntity)p.mainEntity.numberOfItems=group.length
  return a+JSON.stringify(j).replaceAll('<','\\u003c')+z
  })
