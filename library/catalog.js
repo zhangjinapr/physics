@@ -1,6 +1,6 @@
 const packages={month:['月卡','9.90','1 个月',3],quarter:['季卡','24.90','3 个月',5],year:['创始年卡','49.90','1 年',10]}
 const wechat=/MicroMessenger/i.test(navigator.userAgent)
-const cashier='https://zzz-physics-lab.pages.dev/#vip/'
+const cashier='https://zz-physics-checkout.pages.dev/#vip/'
 const coursePath=slug=>slug+'.html'
 const thumbPath='/thumbs/lab'
 const planPath=key=>(wechat?'?checkout=':cashier)+key
@@ -98,7 +98,7 @@ function render(){
  const params=new URLSearchParams(location.search),choice=params.get('checkout')
  const book=books.find(b=>b[5]===params.get('lesson'))
  if(!k&&(choice==='account'||choice==='return'||Object.hasOwn(packages,choice))){
-  const plan=packages[choice],url='https://zzz-physics-lab.pages.dev/'+(book?'?lesson='+book[5]:'')+(choice==='account'?'#pay':'#vip/'+choice)
+  const plan=packages[choice],url='https://zz-physics-checkout.pages.dev/'+(book?'?lesson='+book[5]:'')+(choice==='account'?'#pay':'#vip/'+choice)
   if(!wechat){location.replace(url);return}
   activeNav(plan?'vip':'pay')
   const back=book?'<a class="link" href="'+book[5]+'.html">← 返回《'+book[0]+'》</a>':'<a class="link" href="#'+(plan?'vip':'product')+'">← 返回'+(plan?'会员套餐':'课件库')+'</a>'
