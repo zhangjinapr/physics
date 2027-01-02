@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>电路实验室 · 充电器为什么能反插？</title><script src="/visit-v1.js" data-page="实验" defer></script>
-<link rel="stylesheet" href="style.css?v=20">
+<title>充电器的插头为什么能反插？桥式整流实验｜张专注物理</title><meta name="description" content="在桥式整流电路中交换交流输入端，跟踪两个半周期中导通的二极管，对照整流前后的电压波形与输出极性。"><link rel="canonical" href="https://www.zhangzhuanzhu.com/library/charger.html"><meta property="og:title" content="充电器的插头为什么能反插？桥式整流实验｜张专注物理"><meta property="og:description" content="在桥式整流电路中交换交流输入端，跟踪两个半周期中导通的二极管，对照整流前后的电压波形与输出极性。"><meta property="og:url" content="https://www.zhangzhuanzhu.com/library/charger.html"><meta property="og:type" content="website"><meta property="og:site_name" content="张专注物理"><meta property="og:locale" content="zh_CN"><meta property="og:image" content="https://www.zhangzhuanzhu.com/thumbs/lab3.webp"><meta property="og:image:alt" content="充电器的插头为什么能反插？桥式整流实验"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"充电器的插头为什么能反插？桥式整流实验｜张专注物理","description":"在桥式整流电路中交换交流输入端，跟踪两个半周期中导通的二极管，对照整流前后的电压波形与输出极性。","url":"https://www.zhangzhuanzhu.com/library/charger.html","inLanguage":"zh-CN","learningResourceType":"交互实验","image":"https://www.zhangzhuanzhu.com/thumbs/lab3.webp","isPartOf":{"@id":"https://www.zhangzhuanzhu.com/#website"},"publisher":{"@type":"Organization","name":"张专注物理","url":"https://www.zhangzhuanzhu.com/"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"张专注物理","item":"https://www.zhangzhuanzhu.com/"},{"@type":"ListItem","position":2,"name":"交互课件库","item":"https://www.zhangzhuanzhu.com/library/"},{"@type":"ListItem","position":3,"name":"充电器的插头为什么能反插？桥式整流实验","item":"https://www.zhangzhuanzhu.com/library/charger.html"}]}</script><script src="/visit-v1.js" data-page="实验" defer></script>
+<link rel="stylesheet" href="style.css?v=21">
 <link rel="icon" href="data:,"><style>
 .zzlock{cursor:pointer!important;position:relative;min-height:34px;box-sizing:border-box;outline-offset:2px}.zzlock:focus-visible{outline:2px solid #dba14a}.zzlock:hover{background:#f7c96512}.zzlock input{display:none!important}.zzlock:not(button){display:flex!important;align-items:center;gap:5px;justify-content:space-between;flex-wrap:wrap}.zzlock .zzpill{flex:none;display:inline-flex;gap:4px;align-items:center;justify-content:center;border-radius:5px;background:linear-gradient(120deg,#ffeab9,#f3c074);color:#543717!important;font:700 11px/20px Arial!important;letter-spacing:0;padding:0 6px;white-space:nowrap;order:5;margin-left:auto}.zzpill svg{display:inline-block!important;width:11px!important;height:12px!important;position:static!important}.zzlock.range .range-head{margin:0}.zzlock.range strong{display:none}.zzlock.range input{display:block!important;width:100%;opacity:.45;pointer-events:none;order:6}.zzlock.zzdc{width:100%;border:0;border-bottom:1px solid #ffffff17;background:none;color:#dedee7;display:flex;align-items:center;padding:9px 0;font-size:14px}.zzlock.zzdc:hover{color:#ffdf95}.profile .zzlock{padding:4px 6px}.profile .zzpill{margin-left:4px;font-size:10px!important;padding:0 4px}.profile .zzpill svg{display:none!important}
 #zzdialog{width:min(370px,90vw);padding:25px;border:1px solid #ffffff20;border-radius:18px;background:#18212e;color:#fff;box-sizing:border-box;text-align:left;font:15px/1.7 sans-serif;box-shadow:0 24px 80px #0007;margin:auto;inset:0;height:auto;max-height:86dvh;overflow:auto}
@@ -47,7 +47,7 @@
 </svg>
 <div class="magnify">桥式整流 · 原理示意</div>
 <div class="schematic"><svg id="board" role="img" aria-label="两脚插头连接四只二极管组成的全波整流桥，橙色箭头表示传统电流方向"></svg>
-<button id="load" aria-controls="inside" aria-expanded="false" aria-label="后级电路，展开工作原理">
+<button id="load" aria-label="后级电路 滤波 · 隔离 降压 · 稳压 展开" aria-controls="inside" aria-expanded="false" aria-description="展开工作原理">
 <svg viewBox="0 0 128 148" aria-hidden="true">
 <rect x="1.5" y="1.5" width="125" height="145" rx="14" fill="#f4f8ff" stroke="#3862b9" stroke-width="2.5"/>
 <g fill="#102a59" font-size="21" text-anchor="middle">
@@ -108,7 +108,7 @@
 </ol>
 <a href="https://www.ti.com/tool/PMP41131" target="_blank" rel="noopener">查看 PMP41131 官方项目页</a>
 </div></dialog>
-<script src="lab.js?v=21"></script><a id="zzzback" href="/library/#product" style="position:fixed;bottom:8px;left:8px;background:#101721d9;color:#78edd5;border-radius:20px;font:13px/1.5 sans-serif;padding:6px 12px;z-index:9999;text-decoration:none">← 课件库</a><style>
+<script src="lab.js?v=22"></script><a id="zzzback" href="/library/#product" style="position:fixed;bottom:8px;left:8px;background:#101721d9;color:#78edd5;border-radius:20px;font:13px/1.5 sans-serif;padding:6px 12px;z-index:9999;text-decoration:none">← 课件库</a><style>
   .zzlock input:disabled{pointer-events:none}
   @media(max-width:960px),(pointer:coarse){
     #zzzback{position:static!important;display:inline-flex;align-items:center;min-height:38px;white-space:nowrap;flex:none}
@@ -164,7 +164,7 @@ document.querySelectorAll('.zzlock,[data-zintro]').forEach(b=>{
  const copy=b.cloneNode(true)
  copy.querySelectorAll('.zzpill,input,#density-value').forEach(n=>n.remove())
  const name=b.hasAttribute('data-zintro')?'逐帧与多视角':copy.textContent.trim().replace(/\s+/g,' ')
- b.setAttribute('aria-label',name+'，VIP 解锁')
+ b.setAttribute('aria-label',b.textContent.trim().replace(/\s+/g,' ')+'，VIP 解锁')
  b.setAttribute('aria-haspopup','dialog')
  const open=e=>{
   e.preventDefault();e.stopImmediatePropagation()

@@ -62,7 +62,7 @@ footer{padding:14px 18px;background:#f5f1e5;justify-content:space-between;flex-s
 @media(max-width:355px){nav button,footer button{font-size:13px}footer button{padding:7px}footer{font-size:13px}}
 @media(max-height:500px){header{padding:8px 14px}header span{display:none}footer{padding:6px 14px}}
 </style>
-<button class="launch" aria-haspopup="dialog" aria-label="AI 选课助手"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 3Q11.5 11.5 20 13Q11.5 14.5 10 23Q8.5 14.5 0 13Q8.5 11.5 10 3M19 0Q20 4 24 5Q20 6 19 10Q18 6 14 5Q18 4 19 0"/></svg><span>AI <span class="extra">选课</span>助手</span></button>
+<button class="launch" aria-haspopup="dialog" aria-description="按年级和知识点查找物理课程"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 3Q11.5 11.5 20 13Q11.5 14.5 10 23Q8.5 14.5 0 13Q8.5 11.5 10 3M19 0Q20 4 24 5Q20 6 19 10Q18 6 14 5Q18 4 19 0"/></svg><span>AI <span class="extra">选课</span>助手</span></button>
 <dialog aria-label="张专注物理 AI 选课助手"><header><button aria-label="关闭">×</button><span>张专注物理 · AI 选课助手</span><h2>孩子学物理，想问点什么？</h2></header>
 <main><nav aria-label="家长常问"></nav><form><input maxlength="100" required aria-label="课程问题" placeholder="说说孩子的年级和难点"><button>提问</button></form>
 <small>自填问题会发给 DeepSeek，请勿输入个人信息。</small>
@@ -86,13 +86,27 @@ const answers={
 }
 const presets={'基础差怎么学？':'fit','哪里能免费试听？':'trial','系统课怎么上？':'compare','怎么报名？':'signup'}
 function local(s){
-const t=s.replace(/初二|八年级|8年级/g,'八').replace(/初三|九年级|9年级/g,'九').replace(/高[一二三]/,'高中').replace(/下学期/,'下').replace(/上学期/,'上').replace(/灯泡?都?不亮|断路|短路/,'电路故障').replace(/家里.*电路/,'家庭电路').replace(/沉浮|漂浮/,'沉浮条件')
+const t=s.normalize('NFKC').replace(/\s+/g,'').replace(/初二|八年级|8年级/g,'八').replace(/初三|九年级|9年级/g,'九').replace(/高[一二三]/,'高中').replace(/下学期/,'下').replace(/上学期/,'上').replace(/灯泡?都?不亮|断路|短路/,'电路故障').replace(/家里.*电路/,'家庭电路').replace(/沉浮|漂浮/,'沉浮条件')
 const grade=t.match(/高中|[八九][上下]?/)?.[0]||''
-const word=[...rows.map(r=>r.chapter),'家用电器','家庭电路','安全用电','电路故障','凸透镜','平面镜','透镜','电路','电压','电流','内能','密度','电阻','热机','杠杆','滑轮','磁场','摩擦力','惯性','速度','功率','串联','并联','电动机','发电机','阿基米德','沉浮条件','比热容','机械效率','焦耳定律'].filter(w=>t.includes(w)).sort((a,b)=>b.length-a.length)[0]
-const list=rows.filter(r=>r.grade.startsWith(grade)&&(word?r.title.includes(word)||r.chapter.includes(word):/^(八上|八下|九上|九下|高中)(课程|物理)?$/.test(t))).sort((a,b)=>Number(b.title.includes(word))-Number(a.title.includes(word)))
+const lesson=t.match(/第?([0-9]{1,2}|[一二三四五六七八九十]{1,3})[讲节课]/)?.[1]
+function serial(x){
+ if(!x)return 0
+ if(/^\d+$/.test(x))return +x
+ const digits='零一二三四五六七八九'
+ if(!x.includes('十'))return digits.indexOf(x)
+ const [a,b]=x.split('十')
+ return (a?digits.indexOf(a):1)*10+(b?digits.indexOf(b):0)
+}
+const no=serial(lesson)
+const word=[...rows.map(r=>r.chapter),'家用电器','家庭电路','安全用电','电路故障','凸透镜','平面镜','透镜','电路','电压','电流','内能','密度','电阻','热机','杠杆','滑轮','磁场','摩擦力','惯性','速度','功率','串联','并联','电动机','发电机','阿基米德','沉浮条件','比热容','机械效率','焦耳定律','牛顿第一定律','滑动变阻器','滑动摩擦力','机械运动','声现象','折射','反射','浮力','压强','欧姆定律','功率','测量','机械能守恒'].filter(w=>w&&t.includes(w)).sort((a,b)=>b.length-a.length)[0]
+const group=rows.filter(r=>r.grade.startsWith(grade))
+const numbered=no&&grade?group.filter(r=>Number(r.title.match(/^第\s*(\d+)\s*讲/)?.[1])===no):[]
+const exact=numbered.length===1&&grade.length===2
+const list=numbered.length?numbered:group.filter(r=>word?r.title.includes(word)||r.chapter.includes(word):/^(八上|八下|九上|九下|高中)(课程|物理|目录)?$/.test(t)).sort((a,b)=>Number(b.title.includes(word))-Number(a.title.includes(word)))
 if(word==='浮力')list.sort((a,b)=>['28','30','32'].reduce((d,n,i)=>d+(3-i)*(Number(b.title.includes(n))-Number(a.title.includes(n))),0))
+
 const intent=/收费|多少钱|学费|价格/.test(t)?'price':/区别|免费|千聊/.test(t)?'compare':/报[名班课]|微信|联系|咨询|系统课|怎么报/.test(t)?'signup':/提分|保证|效果/.test(t)?'result':/基础差|怎么学/.test(t)?'fit':'find'
-return {intent,list,grade}
+return {intent,list,grade,exact}
 }
 async function ask(q){
 const id=++seq;select(q)
@@ -108,13 +122,13 @@ const query=(context&&/^(那|还有|然后|下一|要多少|怎么报|这个|学
 context=q.slice(0,46)
 input.value=''
 add(out,'p','正在查找课程…')
-let {list,intent,grade}=local(query),ai=false
-try{
-const res=await fetch('https://zz-course-guide.zhangzhuanzhu.workers.dev/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:query}),referrerPolicy:'no-referrer',credentials:'omit',signal:AbortSignal.timeout(10000)})
+let {list,intent,grade,exact}=local(query),ai=false
+if(!exact)try{
+const res=await fetch('https://zz-course-guide.zhangzhuanzhu.workers.dev/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:query}),referrerPolicy:'no-referrer',credentials:'omit',signal:AbortSignal.timeout(4500)})
 const data=await res.json()
 if(data.mode==='ai'){
 const selected=data.urls.map(u=>rows.find(r=>r.url===u&&r.grade.startsWith(grade))).filter(Boolean)
-if(selected.length)list=selected
+if(selected.length)list=[...new Set([...selected,...list])]
 if(answers[data.intent])intent=data.intent
 ai=true
 }

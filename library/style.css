@@ -38,7 +38,7 @@ input[type=range]{width:100%;display:block;accent-color:var(--blue);cursor:point
 article{padding:8px 4% 4px}
 h3{font-size:20px}
 output{float:right;font:600 19px/1.7 Consolas,monospace}
-#vout{color:#c45d00}
+#vout{color:#a64a00}
 .box{margin-top:18px;padding:clamp(16px,3vw,38px)}
 .box p{margin:10px 0 18px;line-height:1.9;font-size:17px}
 .row{gap:10px;flex-wrap:wrap;margin:12px 0}

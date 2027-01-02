@@ -196,8 +196,9 @@ function setView(mode){
  if(mode==='outer'){
   $('inside').hidden=true
   $('load').setAttribute('aria-expanded','false')
-  $('load').setAttribute('aria-label','后级电路，展开工作原理')
+  $('load').setAttribute('aria-description','展开工作原理')
   $('loadAction').textContent='展开'
+  $('load').setAttribute('aria-label','后级电路 滤波 · 隔离 降压 · 稳压 展开')
  }
 }
 all('[data-mode]').forEach(b=>b.onclick=()=>setView(b.dataset.mode))
@@ -205,8 +206,9 @@ $('load').onclick=()=>{
  const expanded=$('inside').hidden
  $('inside').hidden=!expanded
  $('load').setAttribute('aria-expanded',String(expanded))
- $('load').setAttribute('aria-label','后级电路，'+(expanded?'收起':'展开')+'工作原理')
+ $('load').setAttribute('aria-description',''+(expanded?'收起':'展开')+'工作原理')
  $('loadAction').textContent=expanded?'收起':'展开'
+ $('load').setAttribute('aria-label','后级电路 滤波 · 隔离 降压 · 稳压 '+$('loadAction').textContent)
  if(expanded)pause()
  $('load').focus({preventScroll:true})
  if(expanded)$('inside').scrollIntoView({block:'nearest'})
@@ -270,7 +272,7 @@ function configure(autoplay=true){
  for(const pin of ['A','B']){
   const select=$('pin'+pin)
   select.dataset.wire=select.value
-  select.closest('label').style.color=color(pin)
+  select.closest('label').style.color=select.value==='L'?'#be2634':select.value==='N'?'#165aba':'#505f76'
  }
  all('#play,#time,#ticks button,button[onclick^="jump"]').forEach(b=>b.disabled=!polarity)
  for(const btn of $('ticks').children)btn.lastChild.textContent=pointName(+btn.dataset.t)+(+btn.dataset.t%10===0?'·最小':'·最大')

@@ -87,7 +87,7 @@ export function render(before,all){
  return '<section'+d+' id="'+id+'"><h2'+d+'>'+name+'</h2><div class="videoGrid"'+d+'>'+list.map(r=>{
  let anchor=''
  if(!i&&!links.has('ch-'+r.num)){links.set('ch-'+r.num,r.chapter);anchor=' id="ch-'+r.num+'"'}
- return '<div class="lesson"'+d+anchor+'><button aria-label="播放'+title(r)+'" type="button" aria-haspopup="dialog"'+d+' data-video="'+r.url+'"><span'+d+' class="poster"><img alt="" height="250" src="'+r.cover+'" width="400"'+d+' loading="lazy"><span'+d+' aria-hidden="true">▶</span></span><small'+d+'>'+esc(r.chapter)+'</small><strong'+d+'>'+title(r)+'</strong></button><a href="'+r.url+'"'+d+' rel="noopener" target="_blank">在 B 站观看 ↗</a></div>'
+ return '<div class="lesson"'+d+anchor+'><button type="button" aria-haspopup="dialog"'+d+' data-video="'+r.url+'"><span'+d+' class="poster"><img alt="" height="250" src="'+r.cover+'" width="400"'+d+' loading="lazy"><span'+d+' aria-hidden="true">▶</span></span><small'+d+'>'+esc(r.chapter)+'</small><strong'+d+'>'+title(r)+'</strong></button><a href="'+r.url+'"'+d+' rel="noopener" target="_blank">在 B 站观看 ↗</a></div>'
  }).join('')+'</div></section>'
  }).join('')
  span(loc(sections[0]).startOffset,loc(sections.at(-1)).endOffset,markup)

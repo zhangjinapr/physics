@@ -50,6 +50,13 @@ entries.forEach((x,i)=>{x.no=String(i+1).padStart(3,'0');x.search+=term('·'+gra
 const numberLabel=x=>'<span class="lessonNo">'+x.no+'</span>'
 const cover=x=>x.id?(x.id>100?'models/':'junior/')+x.id+'.webp':thumbPath+x.p+'.webp'
 function matches(x,w){
+ if(w==="九年级"||w==="初三"||w==="九上"||w==="九下")return x.book===3||x.book===4
+ if(w==="八上"||w==="初二上")return x.book===1
+ if(w==="八下"||w==="初二下")return x.book===2
+ if(w==="八年级"||w==="初二")return x.book===1||x.book===2
+ w=w.replace(/初二(上|下)/g,'八$1').replace(/(?:初三|九年级)(?:上册?|下册?)?/g,'九年级').replace(/输送带|传输带/g,'传送带').replace(/([八九])年级([上下])册?/g,'$1$2')
+ if(w==='初中')return x.book<=4
+ if(w==='高中')return x.book===5
  if(w==='传输带'||w==='输送带')w='传送带'
  w=w.replaceAll('库伦','库仑')
  const serial=/^(?:#|第|编号)?(\d+)号?$/.exec(w)
@@ -74,10 +81,10 @@ function shelf(){
  if(!box)return
  if(document.getElementById('notFound'))document.getElementById('notFound').hidden=true
  resetQuery.hidden=!query.value
- const words=query.value.trim().split(/[\s,，、]+/).filter(Boolean).map(term)
+ const words=query.value.trim().replace(/(八上|八下|初二上|初二下|九上|九下|[八九]年级[上下]册?|八年级|九年级|初二|初三|初中|高中)(?:物理)?/g,' $1 ').split(/[\s,，、]+/).filter(Boolean).map(term)
  const allResults=entries.filter(x=>words.every(w=>matches(x,w)))
  const list=allResults.filter(x=>(!grade||x.book===grade)&&(!unit||unit===x.chapter))
- if(!box.firstChild)box.innerHTML='<div id="notFound" role="status" hidden></div><div class="titleline"><h2>课件库</h2><div id="gradeChoices"></div></div><div class="sortbar"><div id="units"></div><div class="liststats"><span role="status" id="count"></span><button class="link" data-reset="all" id="resetAll" hidden>清除筛选</button></div></div><div id="groups"></div>'
+ if(!box.firstChild)box.innerHTML='<div id="notFound" role="status" hidden></div><div class="titleline"><h1>课件库</h1><a class="topicsLink" href="/library/topics/">实验专题与例题 <span aria-hidden="true">↗</span></a><div id="gradeChoices"></div></div><div class="sortbar"><div id="units"></div><div class="liststats"><span role="status" id="count"></span><button class="link" data-reset="all" id="resetAll" hidden>清除筛选</button></div></div><div id="groups"></div>'
  const choices=box.querySelector('#gradeChoices')
  if(choices.dataset.active!==String(grade)){
   const focused=choices.contains(document.activeElement)
