@@ -2,7 +2,7 @@ const packages={month:['月卡','9.90','1 个月',5],quarter:['季卡','24.90','
 const wechat=/MicroMessenger/i.test(navigator.userAgent)
 const cashier='https://zz-physics-checkout.pages.dev/#vip/'
 const demoPath=id=>'https://zz-physics-checkout.pages.dev/junior/'+id
-const coursePath=slug=>slug+'.html'
+const coursePath=slug=>'https://zz-physics-checkout.pages.dev/'+slug
 const thumbPath='/thumbs/lab'
 const planPath=key=>(wechat?'?checkout=':cashier)+key
 const topics={
@@ -16,11 +16,11 @@ const plans=Object.entries(packages).map(([key,[title,amount,term,count]])=>
  '<a class="option" href="'+planPath(key)+'"><strong>'+title+'</strong><span class="price">¥'+amount+'</span><span>'+term+'</span><span>离线 '+count+' 份/月</span><b>选择 →</b></a>'
 ).join('')
 const vipStart=`<style>#checkout{max-width:640px;margin:auto;overflow-wrap:anywhere}#checkout img{max-width:100%;height:auto}#checkout .btn{margin:12px 0}#checkout code{word-break:break-all}</style><article class="viphead"><div><h1>选择会员卡</h1><p>解锁高级演示，每月可下载离线版。</p><p>一次付费，到期不自动续费。</p></div><a class="soft" href="${planPath('return')}">已是会员？登录使用 →</a></article><div class="cards plan">${plans}</div>`
-const benefits=`<article class="compare"><h2>VIP 能解锁什么？</h2><p>课件库的三维实验可免费调参、旋转模型和观察读数。VIP 教学开放分步探究、实验记录与课堂挑战。VIP 可下载单份离线课件，与原有专题共用每月额度，在线使用不扣份数。</p><div class="features">${Object.entries(topics).map(([slug,[title,desc]])=>'<a href="'+coursePath(slug)+'"><strong>'+title+'</strong><span>'+desc+'</span></a>').join('')}</div><div class="terms"><strong>离线授权怎么算？</strong><p>月卡每月 5 份，季卡每月 10 份，年卡每月 20 份。每月 1 日按北京时间重置额度。首次授权占 1 份，同一版本重复下载不占额度。已授权版本在会员到期后仍可使用。</p><p>已买断的课件可继续使用，无需再开会员。</p><a class="link" href="?checkout=account">查看我的课件 →</a></div></article>`
+const benefits=`<article class="compare"><h2>VIP 能解锁什么？</h2><p>课件库的三维实验可免费调参、旋转模型和观察读数。会员登录后可直接使用分步探究、实验记录和课堂挑战等工具。在线使用不扣下载额度。</p><div class="features">${Object.entries(topics).map(([slug,[title,desc]])=>'<a href="'+coursePath(slug)+'"><strong>'+title+'</strong><span>'+desc+'</span></a>').join('')}</div><div class="terms"><strong>离线授权怎么算？</strong><p>月卡每月 5 份，季卡每月 10 份，年卡每月 20 份。每月 1 日按北京时间重置额度。首次授权占 1 份，同一版本重复下载不占额度。已授权版本在会员到期后仍可使用。</p><p>已买断的课件可继续使用，无需再开会员。</p><a class="link" href="?checkout=account">查看我的课件 →</a></div></article>`
 const parts={
 vip:vipStart+benefits,
-pay:`<article class="access"><small>教师个人版</small><h1>我的课件</h1><p>用购买时的邮箱登录，查看会员、下载课件或发送到邮箱。</p><a class="btn" href="?checkout=account">邮箱登录 →</a>　<a href="#product" class="link">免费演示</a></article>`,
-help:`<article><h1>使用帮助</h1><details open><summary>怎样免费演示？</summary><p>在<a class="link" href="#product">课件库</a>中，点击课件就能直接操作。按编号、名称或知识点搜索，按 / 可快速定位搜索框。点击「VIP 教学」可使用记录和课堂挑战。「VIP 下载」可保存单个 HTML 文件，确认前会显示已用额度和总额度。带锁功能可以查看介绍和会员卡，点「×」继续免费演示。</p></details><details open><summary>如何开通会员？</summary><p>选择<a class="link" href="#vip">会员卡</a>，用邮箱验证码登录，再用支付宝付款。在微信中请先按提示用手机浏览器打开。</p></details><details open><summary>付款后仍显示锁？</summary><p>回到付款页核验权益，或用同一邮箱登录<a class="link" href="?checkout=account">我的课件</a>。从会员课件库打开演示，无需重复购买。</p></details><details open><summary>怎么下载或发送到邮箱？</summary><p>在「我的课件」点「下载」或「授权下载」。下载后可发送到注册邮箱，也可更换本次收件地址。用电脑浏览器打开 HTML 附件即可离线演示。</p></details></article>`
+pay:`<article class="access"><small>教师个人版</small><h1>我的课件</h1><p>用购买时的邮箱登录，查看会员、下载课件或发送到邮箱。</p><a class="btn" href="?checkout=account">邮箱登录 →</a>　<a href="#product" class="link">返回课件库</a></article>`,
+help:`<article><h1>使用帮助</h1><details open><summary>如何使用课件？</summary><p>在<a class="link" href="#product">课件库</a>中，点击课件就能直接操作。按编号、名称或知识点搜索，按 / 可快速定位搜索框。实验记录、课堂挑战等工具就在课件内。点小锁可以登录或开通 VIP，关闭提示即可继续演示。会员登录后，回到课件就能直接使用。点击「离线下载」可保存单个 HTML 文件，确认前会显示授权情况。</p></details><details open><summary>如何开通会员？</summary><p>选择<a class="link" href="#vip">会员卡</a>，用邮箱验证码登录，再用支付宝付款。在微信中请先按提示用手机浏览器打开。</p></details><details open><summary>付款后仍显示锁？</summary><p>回到付款页核验权益，或用同一邮箱登录<a class="link" href="?checkout=account">我的课件</a>。从会员课件库打开演示，无需重复购买。</p></details><details open><summary>怎么下载或发送到邮箱？</summary><p>在「我的课件」点「下载」或「授权下载」。下载后可发送到注册邮箱，也可更换本次收件地址。用电脑浏览器打开 HTML 附件即可离线演示。</p></details></article>`
 }
 const paths=['M3 10 12 3l9 7v11h-7v-7h-4v7H3Z','M2 5l6 6 4-8 4 8 6-6-3 14H5Z','M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z','M3 5h18v14H3ZM10 9l5 3-5 3Z','M9 9a3 3 0 1 1 4 3q-1 1-1 2m0 3h.01M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0','M17 17l5 5M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0','M4 21a8 7 0 0 1 16 0M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0','M5 19 19 5M6 5h13v13','M6 4v16l13-8Z']
 const icon=n=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="'+(n===8?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[n]+'"/></svg>'

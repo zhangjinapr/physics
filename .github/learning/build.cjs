@@ -16,7 +16,7 @@ const groups=units.map(([slug,grade,title,ids,q,answer,example,work,experiment,r
  assert(!used.has(id),'duplicate course '+id);used.add(id)
  const x=lookup.get(id)
  assert(fs.existsSync('.'+x.image),x.image)
- return {...x,link:x.id?'https://zz-physics-checkout.pages.dev/junior/'+id:'/library/'+x.slug+'.html'}
+ return {...x,link:x.id?'https://zz-physics-checkout.pages.dev/junior/'+id:'https://zz-physics-checkout.pages.dev/'+x.slug}
  })
  return {slug,grade,title,path:dir+slug+'/',labs,q,answer,example,work,experiment,readMore,source}
 }).filter(g=>g.labs.length)
