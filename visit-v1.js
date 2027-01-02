@@ -39,7 +39,7 @@
   else if(el.id==='copy-account')action='复制公众号'
   else if(/(?:#vip\/|checkout=)(month|quarter|year)$/.test(href))action=({month:'月卡',quarter:'季卡',year:'年卡'})[href.split(/[\/=]/).pop()]
   else if(href.includes('bilibili.com/video/')||el.matches('[data-video]')||el.closest('.videoGrid'))action='视频'
-  else if(/^(?:\/library\/|\/experiments\/)|^(?:basic|magnet|motor|charger|ac|particle)\.html/.test(href))action='实验'
+  else if(href.startsWith('https://zz-physics-checkout.pages.dev/junior/')||/^(?:\/library\/|\/experiments\/)|^(?:basic|magnet|motor|charger|ac)\.html/.test(href))action='实验'
   else if(/^\/(?:learn\/|junior\/(?:buoyancy|circuit-faults))/.test(href))action='专题'
   else if(/^\/(junior|senior|courses)\//.test(href))action='课程'
   if(action)send(action)

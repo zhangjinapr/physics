@@ -1,7 +1,7 @@
 // From repository root, run node .github/learning/build.cjs after changing the catalog.
 // Only public catalog fields and independently written examples are used here.
 const fs=require('node:fs'),assert=require('node:assert/strict'),units=require('./units.cjs')
-const base='https://www.zhangzhuanzhu.com',dir='/library/topics/',full=s=>base+s
+const base='https://www.zhangzhuanzhu.com',dir='/library/topics/',full=s=>new URL(s,base).href
 const read=f=>fs.readFileSync(f,'utf8').replaceAll('\r','')
 const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const script=v=>'<script type="application/ld+json">'+JSON.stringify(v).replaceAll('<','\\u003c')+'</script>'
@@ -16,7 +16,7 @@ const groups=units.map(([slug,grade,title,ids,q,answer,example,work,experiment,r
  assert(!used.has(id),'duplicate course '+id);used.add(id)
  const x=lookup.get(id)
  assert(fs.existsSync('.'+x.image),x.image)
- return {...x,link:x.id?'/library/#preview/'+id:'/library/'+x.slug+'.html'}
+ return {...x,link:x.id?'https://zz-physics-checkout.pages.dev/junior/'+id:'/library/'+x.slug+'.html'}
  })
  return {slug,grade,title,path:dir+slug+'/',labs,q,answer,example,work,experiment,readMore,source}
 }).filter(g=>g.labs.length)
